@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 1 Build Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --theme-accent: #9b958b;
+      --theme-bright: #d8d2c7;
+      --theme-glow: rgba(155, 149, 139, 0.08);
+      --theme-tint: rgba(120, 114, 105, 0.06);
+      --theme-border: #38342e;
+
+      --bg-abyss: #050505;
+      --bg-panel: #0e0d0c;
+      --bg-panel-elevated: #141210;
+      --bg-input: #070606;
+      --border-iron: #23201d;
+      --text-primary: #e6dfd3;
+      --text-secondary: #9a9184;
+      --text-muted: #665f55;
+    }
+
+    body[data-active-asc="marauder__Juggernaut"] { --theme-accent: #b87342; --theme-bright: #f2c29b; --theme-glow: rgba(184, 115, 66, 0.16); --theme-tint: rgba(184, 115, 66, 0.09); --theme-border: #663f24; }
+    body[data-active-asc="marauder__Berserker"] { --theme-accent: #c93b2b; --theme-bright: #f79488; --theme-glow: rgba(201, 59, 43, 0.17); --theme-tint: rgba(201, 59, 43, 0.09); --theme-border: #702018; }
+    body[data-active-asc="marauder__Chieftain"] { --theme-accent: #d96b27; --theme-bright: #ffb17a; --theme-glow: rgba(217, 107, 39, 0.17); --theme-tint: rgba(217, 107, 39, 0.09); --theme-border: #783b15; }
+
+    body[data-active-asc="duelist__Slayer"] { --theme-accent: #c43748; --theme-bright: #f58e9b; --theme-glow: rgba(196, 55, 72, 0.16); --theme-tint: rgba(196, 55, 72, 0.09); --theme-border: #6e1e28; }
+    body[data-active-asc="duelist__Gladiator"] { --theme-accent: #b86b35; --theme-bright: #f0b88c; --theme-glow: rgba(184, 107, 53, 0.15); --theme-tint: rgba(184, 107, 53, 0.08); --theme-border: #663b1d; }
+    body[data-active-asc="duelist__Champion"] { --theme-accent: #6c8ec4; --theme-bright: #b4ccf2; --theme-glow: rgba(108, 142, 196, 0.16); --theme-tint: rgba(108, 142, 196, 0.09); --theme-border: #3b4e6e; }
+
+    body[data-active-asc="ranger__Deadeye"] { --theme-accent: #38a868; --theme-bright: #8ce3b0; --theme-glow: rgba(56, 168, 104, 0.16); --theme-tint: rgba(56, 168, 104, 0.09); --theme-border: #1e5c39; }
+    body[data-active-asc="ranger__Pathfinder"] { --theme-accent: #5ba846; --theme-bright: #a6e394; --theme-glow: rgba(91, 168, 70, 0.16); --theme-tint: rgba(91, 168, 70, 0.09); --theme-border: #325c26; }
+    body[data-active-asc="ranger__Warden"] { --theme-accent: #3da89c; --theme-bright: #90e3da; --theme-glow: rgba(61, 168, 156, 0.16); --theme-tint: rgba(61, 168, 156, 0.09); --theme-border: #215c56; }
+
+    body[data-active-asc="shadow__Assassin"] { --theme-accent: #8a49b8; --theme-bright: #cf9ef2; --theme-glow: rgba(138, 73, 184, 0.17); --theme-tint: rgba(138, 73, 184, 0.09); --theme-border: #4c2866; }
+    body[data-active-asc="shadow__Saboteur"] { --theme-accent: #c97d32; --theme-bright: #f5be84; --theme-glow: rgba(201, 125, 50, 0.16); --theme-tint: rgba(201, 125, 50, 0.09); --theme-border: #70451c; }
+    body[data-active-asc="shadow__Trickster"] { --theme-accent: #5278c4; --theme-bright: #9ebaf2; --theme-glow: rgba(82, 120, 196, 0.16); --theme-tint: rgba(82, 120, 196, 0.09); --theme-border: #2d426e; }
+
+    body[data-active-asc="witch__Necromancer"] { --theme-accent: #4aa396; --theme-bright: #9ce0d6; --theme-glow: rgba(74, 163, 150, 0.16); --theme-tint: rgba(74, 163, 150, 0.09); --theme-border: #285952; }
+    body[data-active-asc="witch__Occultist"] { --theme-accent: #9c4294; --theme-bright: #de96d8; --theme-glow: rgba(156, 66, 148, 0.17); --theme-tint: rgba(156, 66, 148, 0.09); --theme-border: #572452; }
+    body[data-active-asc="witch__Elementalist"] { --theme-accent: #d95b26; --theme-bright: #ffa37d; --theme-glow: rgba(217, 91, 38, 0.17); --theme-tint: rgba(217, 91, 38, 0.09); --theme-border: #783215; }
+
+    body[data-active-asc="templar__Inquisitor"] { --theme-accent: #d49f38; --theme-bright: #fad88c; --theme-glow: rgba(212, 159, 56, 0.16); --theme-tint: rgba(212, 159, 56, 0.09); --theme-border: #75571e; }
+    body[data-active-asc="templar__Hierophant"] { --theme-accent: #3b82d6; --theme-bright: #94c2f7; --theme-glow: rgba(59, 130, 214, 0.16); --theme-tint: rgba(59, 130, 214, 0.09); --theme-border: #204775; }
+    body[data-active-asc="templar__Guardian"] { --theme-accent: #7898b8; --theme-bright: #bfd4e8; --theme-glow: rgba(120, 152, 184, 0.15); --theme-tint: rgba(120, 152, 184, 0.08); --theme-border: #425466; }
+
+    body[data-active-asc="scion__Ascendant"] { --theme-accent: #b8a678; --theme-bright: #ede0be; --theme-glow: rgba(184, 166, 120, 0.15); --theme-tint: rgba(184, 166, 120, 0.08); --theme-border: #665c42; }
+    body[data-active-asc="scion__Reliquarian"] { --theme-accent: #b87c38; --theme-bright: #edbe85; --theme-glow: rgba(184, 124, 56, 0.16); --theme-tint: rgba(184, 124, 56, 0.09); --theme-border: #66451f; }
+    body[data-active-asc="scion__Luminary"] { --theme-accent: #d4b24c; --theme-bright: #fae39c; --theme-glow: rgba(212, 178, 76, 0.16); --theme-tint: rgba(212, 178, 76, 0.09); --theme-border: #756229; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+
+    body {
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--theme-glow), transparent 62%),
+        radial-gradient(circle at 12% 35%, var(--theme-tint), transparent 45%),
+        radial-gradient(circle at 88% 70%, var(--theme-tint), transparent 45%),
+        linear-gradient(180deg, #070606 0%, #040404 100%);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: color 0.2s ease;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--theme-border);
+      background: linear-gradient(180deg, rgba(16, 14, 12, 0.98), rgba(6, 5, 5, 0.99));
+      padding: 2.35rem 1.5rem 1.8rem;
+      text-align: center;
+      transition: border-color 0.25s ease;
+    }
+
+    .hero::after {
+      content: "";
+      display: block;
+      width: min(580px, 85%);
+      height: 1px;
+      margin: 1.4rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--theme-accent), transparent);
+      transition: background 0.25s ease;
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.75rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--theme-bright);
+      text-shadow: 0 2px 24px var(--theme-glow);
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .settings-anchor {
+      position: fixed;
+      top: 0.7rem;
+      right: 0.85rem;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    body.visitor-export .settings-anchor { display: none !important; }
+
+    .settings-trigger {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(155, 149, 139, 0.16);
+      background: rgba(10, 9, 8, 0.55);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.42;
+      transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .settings-trigger:hover,
+    .settings-trigger:focus-visible,
+    .settings-anchor.is-open .settings-trigger {
+      opacity: 0.95;
+      color: var(--theme-bright);
+      border-color: var(--theme-border);
+      background: rgba(14, 12, 10, 0.92);
+    }
+
+    .settings-anchor.is-open .settings-trigger svg { transform: rotate(35deg); }
+    .settings-trigger svg { width: 14px; height: 14px; transition: transform 0.22s ease; }
+
+    .toolbar {
+      display: none;
+      position: fixed;
+      top: 2.85rem;
+      right: 0.85rem;
+      z-index: 44;
+      width: min(260px, calc(100vw - 1.7rem));
+      background: rgba(10, 9, 8, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--theme-border);
+      border-radius: 5px;
+      padding: 0.55rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.42rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82);
+      transition: border-color 0.25s ease;
+    }
+
+    .settings-anchor.is-open .toolbar { display: flex; }
+    body.visitor-export .toolbar { display: none !important; }
+    body.visitor-mode .editor-only-control { display: none !important; }
+
+    .asc-picker-select {
+      background: var(--bg-panel);
+      color: var(--theme-bright);
+      border: 1px solid var(--theme-border);
+      border-radius: 3px;
+      padding: 0.42rem 0.7rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .asc-picker-select:focus { outline: none; border-color: var(--theme-accent); }
+
+    .btn-neutral,
+    .btn-mode,
+    .btn-reset,
+    .btn-export {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.42rem 0.76rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-neutral:hover,
+    .btn-mode:hover,
+    .btn-reset:hover,
+    .btn-export:hover {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+    }
+
+    .btn-export {
+      border-color: rgba(155, 149, 139, 0.32);
+      color: var(--theme-bright);
+    }
+
+    .btn-mode.active {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+      background: var(--bg-panel-elevated);
+      box-shadow: 0 0 14px var(--theme-glow);
+    }
+
+    .page-shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .asc-sidebar {
+      position: sticky;
+      top: 4.5rem;
+      width: 168px;
+      flex: 0 0 168px;
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 0.1rem 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    body.visitor-export .asc-sidebar { top: 1.75rem; max-height: calc(100vh - 3rem); }
+    .asc-sidebar::-webkit-scrollbar { display: none; }
+    .asc-sidebar-group { margin-bottom: 0.85rem; }
+    .asc-sidebar-group:last-child { margin-bottom: 0; }
+
+    .asc-sidebar-class {
+      font-family: "Cinzel", serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 0.55rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .asc-sidebar-list { list-style: none; }
+
+    .asc-sidebar-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 1.5px solid transparent;
+      padding: 0.16rem 0.55rem;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.24s ease, border-color 0.24s ease, padding-left 0.24s ease;
+    }
+
+    .asc-sidebar-link:hover {
+      color: var(--text-secondary);
+      border-left-color: rgba(154, 145, 132, 0.35);
+      padding-left: 0.68rem;
+    }
+
+    .asc-sidebar-link.is-active {
+      color: var(--theme-bright);
+      border-left-color: var(--theme-accent);
+      padding-left: 0.72rem;
+    }
+
+    @media (max-width: 980px) {
+      .page-shell { flex-direction: column; gap: 1.1rem; padding: 1.25rem 1rem 3rem; }
+      .asc-sidebar { position: static; width: 100%; flex: none; max-height: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; padding: 0; }
+      .asc-sidebar-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; margin-bottom: 0.2rem; }
+      .asc-sidebar-class { padding-left: 0; margin-bottom: 0; font-size: 0.62rem; }
+      .asc-sidebar-list { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+      .asc-sidebar-link { display: inline-block; width: auto; border-left: none; padding: 0.12rem 0; font-size: 0.76rem; }
+      .asc-sidebar-link:hover, .asc-sidebar-link.is-active { padding-left: 0; }
+    }
+
+    @media print { .asc-sidebar { display: none !important; } }
+
+    .container { flex: 1 1 auto; min-width: 0; max-width: 1380px; margin: 0; padding: 0; }
+
+    .class-section {
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border-iron);
+      background-color: var(--bg-panel);
+      border-radius: 4px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .class-header {
+      position: relative;
+      z-index: 2;
+      padding: 1.2rem 1.5rem;
+      background: rgba(10, 9, 8, 0.88);
+      border-bottom: 1px solid var(--border-iron);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .class-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.48rem;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .class-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ascendancies-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding: 1.6rem;
+    }
+
+    .ascendancy-card {
+      --card-accent: var(--theme-accent);
+      --card-bright: var(--theme-bright);
+      --card-glow: var(--theme-glow);
+      --card-tint: var(--theme-tint);
+      --card-border: var(--theme-border);
+
+      position: relative;
+      isolation: isolate;
+      min-height: 440px;
+      border: 1px solid var(--border-iron);
+      background-color: #0c0a09;
+      border-radius: 5px;
+      overflow: hidden;
+      scroll-margin-top: 4.5rem;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ascendancy-card.has-custom-palette {
+      border-color: color-mix(in srgb, var(--card-border) 68%, var(--border-iron));
+    }
+
+    .ascendancy-card-bg-layer {
+      position: absolute;
+      inset: -14px;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(5px) brightness(0.42) saturate(1.12);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition: opacity 0.25s ease;
+    }
+
+    .ascendancy-card.has-bg-art .ascendancy-card-bg-layer { opacity: 0.58; }
+    .ascendancy-card.has-bg-art.is-focused .ascendancy-card-bg-layer {
+      opacity: 0.72;
+      filter: blur(4px) brightness(0.48) saturate(1.16);
+    }
+
+    .ascendancy-card-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 18% 26%, var(--card-tint), transparent 58%),
+        linear-gradient(180deg, rgba(8, 7, 7, 0.46) 0%, rgba(7, 6, 6, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .ascendancy-card > :not(.ascendancy-card-bg-layer):not(.ascendancy-card-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ascendancy-card.is-focused {
+      border-color: var(--card-accent);
+      box-shadow: 0 0 26px var(--card-glow);
+    }
+
+    .ascendancy-top {
+      display: grid;
+      grid-template-columns: minmax(340px, 500px) 1fr;
+      border-bottom: 1px solid var(--border-iron);
+      align-items: stretch;
+      min-height: 290px;
+    }
+
+    @media (max-width: 920px) {
+      .ascendancy-top { grid-template-columns: 1fr; min-height: 0; }
+    }
+
+    .ascendancy-art-box {
+      position: relative;
+      min-height: 290px;
+      height: 100%;
+      background: rgba(5, 5, 5, 0.92);
+      border-right: 1px solid var(--border-iron);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body:not(.visitor-mode) .ascendancy-art-box { cursor: pointer; }
+    body:not(.visitor-mode) .ascendancy-art-box:hover .art-placeholder-label,
+    body:not(.visitor-mode) .ascendancy-art-box:hover .art-change-badge {
+      border-color: var(--card-accent);
+      color: var(--card-bright);
+    }
+
+    @media (max-width: 920px) {
+      .ascendancy-art-box { border-right: none; border-bottom: 1px solid var(--border-iron); min-height: 250px; max-height: 360px; }
+    }
+
+    .ascendancy-art { width: 100%; height: 100%; object-fit: cover; display: block; }
+    body.visitor-mode .art-change-badge,
+    body.visitor-mode .art-placeholder-label { display: none; }
+
+    .art-change-badge {
+      position: absolute;
+      right: 0.7rem;
+      bottom: 0.7rem;
+      padding: 0.32rem 0.68rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      background: rgba(8, 7, 7, 0.9);
+      border: 1px solid var(--border-iron);
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .art-placeholder-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: rgba(6, 5, 5, 0.84);
+      border: 1px dashed transparent;
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .ascendancy-info {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(11, 9, 8, 0.44);
+    }
+
+    .ascendancy-name {
+      font-family: "Cinzel", serif;
+      font-size: 1.38rem;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      transition: color 0.22s ease;
+    }
+
+    .ascendancy-card.has-custom-palette .ascendancy-name,
+    .ascendancy-card.is-focused .ascendancy-name { color: var(--card-bright); }
+    .ascendancy-desc { font-size: 0.96rem; color: var(--text-secondary); max-width: 70ch; }
+
+    .table-wrap { overflow-x: auto; background: rgba(8, 7, 7, 0.52); }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+
+    thead th {
+      text-align: left;
+      font-family: "Cinzel", serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(9, 8, 8, 0.88);
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    .ascendancy-card.is-focused thead th {
+      color: var(--card-bright);
+      border-bottom-color: var(--card-border);
+    }
+
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(35, 32, 29, 0.75);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .cell-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.5rem 0.68rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cell-input::placeholder { color: var(--text-muted); }
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--card-accent);
+      box-shadow: 0 0 0 2px var(--card-glow);
+    }
+
+    .build-link {
+      color: var(--card-bright);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--card-border);
+      padding-bottom: 1px;
+    }
+
+    .build-link:hover { border-bottom-color: var(--card-bright); }
+    .empty-cell { color: var(--text-muted); font-style: italic; }
+    .empty-builds-msg { padding: 1.15rem 1.25rem; color: var(--text-secondary); font-size: 0.9rem; font-style: italic; }
+
+    .row-actions {
+      padding: 0.8rem 1rem;
+      background: rgba(10, 9, 9, 0.86);
+      border-top: 1px solid var(--border-iron);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-add {
+      background: #100e0d;
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.48rem 0.95rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add:hover { border-color: var(--card-accent); color: var(--card-bright); }
+
+    @media print {
+      .toolbar { display: none !important; }
+      body { background: var(--bg-abyss) !important; color: var(--text-primary) !important; }
+      .class-section, .ascendancy-card { break-inside: avoid; content-visibility: visible; }
+    }
+  </style>
+</head>
+<body data-active-asc="neutral" class="visitor-mode">
+  <header class="hero" id="top-hero">
+    <h1>PoE 1 Build Index</h1>
+  </header>
+
+  <div class="settings-anchor" id="settings-anchor">
+    <button
+      type="button"
+      class="settings-trigger"
+      id="settings-toggle-btn"
+      aria-label="Settings and mode switcher"
+      aria-expanded="false"
+      aria-controls="settings-menu"
+      title="Settings"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+    <nav class="toolbar" id="settings-menu" aria-label="Editor controls and mode switcher">
+      <select class="asc-picker-select editor-only-control" id="asc-picker" aria-label="Jump to an ascendancy">
+        <option value="">-- Jump to Ascendancy --</option>
+      </select>
+      <button type="button" class="btn-neutral editor-only-control" id="reset-theme-btn">Neutral Landing</button>
+      <button type="button" class="btn-mode active" id="toggle-mode-btn">Display Builds (Visitor)</button>
+      <button type="button" class="btn-export editor-only-control" id="export-html-btn">Export Visitor HTML</button>
+      <button type="button" class="btn-export editor-only-control" id="export-pdf-btn">Export Visitor PDF</button>
+      <button type="button" class="btn-reset editor-only-control" id="clear-storage-btn">Reset Entries</button>
+    </nav>
+  </div>
+
+  <div class="page-shell">
+    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Ascendancies navigation"></aside>
+    <main class="container" id="index-root"></main>
+  </div>
+  <input type="file" id="art-file-input" accept="image/*" style="display: none;" />
+
+  <script>
+    const INITIAL_BUILDS = {
+    };
+
+    const STORAGE_KEY = "poe1_build_index_v1_fast_large_cards";
+    const IDB_NAME = "poe1_build_index_idb_v1";
+    const IDB_STORE = "ascendancy_art";
+    const INITIAL_ROWS_PER_ASCENDANCY = 2;
+
+    let isDisplayOnlyMode = true;
+    let hoveredOrScrolledAscKey = "";
+    let pendingUploadAscKey = "";
+    const memoryArtUrls = {};
+    const memoryPalettes = {};
+
+    const POE1_CLASSES = [
+  {
+    "id": "marauder",
+    "name": "Marauder",
+    "role": "Strength \u2022 Melee, Slams, Warcries & Endurance",
+    "ascendancies": [
+      {
+        "name": "Juggernaut",
+        "artTone": "Unbreakable Stone & Iron",
+        "desc": "Heavy mitigation, endurance charges, stun immunity and sustained physical defense.",
+        "artUrl": "./juggernaut.png"
+      },
+      {
+        "name": "Berserker",
+        "artTone": "Crimson Rage & Blood",
+        "desc": "Explosive attack/war-cry damage, rage scaling and aggressive speed.",
+        "artUrl": "./berserker.png"
+      },
+      {
+        "name": "Chieftain",
+        "artTone": "Ancestral Ember & Karui Gold",
+        "desc": "Fire damage conversion, ancestral support, totems and resistance scaling.",
+        "artUrl": "./chieftain.png"
+      }
+    ]
+  },
+  {
+    "id": "duelist",
+    "name": "Duelist",
+    "role": "Strength / Dexterity \u2022 Attacks, Leech, Block & Impale",
+    "ascendancies": [
+      {
+        "name": "Slayer",
+        "artTone": "Crimson Execution & Steel",
+        "desc": "Culling strike, overleech, area/weapon scaling and strong clear speed.",
+        "artUrl": "./slayer.png"
+      },
+      {
+        "name": "Gladiator",
+        "artTone": "Arena Bronze & Blood",
+        "desc": "Block mechanics, bleed/retaliation setups and duelist combat control.",
+        "artUrl": "./gladiator.png"
+      },
+      {
+        "name": "Champion",
+        "artTone": "Royal Banner & Fortify",
+        "desc": "Fortification, aura/banner utility and consistent defensive scaling.",
+        "artUrl": "./champion.png"
+      }
+    ]
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "role": "Dexterity \u2022 Bows, Projectiles, Flasks & Ailments",
+    "ascendancies": [
+      {
+        "name": "Deadeye",
+        "artTone": "Emerald Gale & Precision",
+        "desc": "Extra projectiles, chain/far-shot bonuses, mark effects and fast mapping.",
+        "artUrl": "./deadeye.png"
+      },
+      {
+        "name": "Pathfinder",
+        "artTone": "Venom Moss & Alchemical Green",
+        "desc": "Flask charge generation, flask effect scaling, poison proliferation and utility.",
+        "artUrl": "./pathfinder.png"
+      },
+      {
+        "name": "Warden",
+        "artTone": "Frost & Tempest Teal",
+        "desc": "Elemental ailments, unbound fury, tinctures and freeze/shock mastery.",
+        "artUrl": "./warden.png"
+      }
+    ]
+  },
+  {
+    "id": "shadow",
+    "name": "Shadow",
+    "role": "Dexterity / Intelligence \u2022 Crits, Traps, Mines & Hybrid Defense",
+    "ascendancies": [
+      {
+        "name": "Assassin",
+        "artTone": "Nightshade Violet & Edge",
+        "desc": "Critical strike scaling, power charges, poison/bleed burst and lethality.",
+        "artUrl": "./assassin.png"
+      },
+      {
+        "name": "Saboteur",
+        "artTone": "Cinder & Trigger Amber",
+        "desc": "Traps, mines, trigger cooldowns, blinds and tactical area control.",
+        "artUrl": "./saboteur.png"
+      },
+      {
+        "name": "Trickster",
+        "artTone": "Aether Indigo & Ghost Shroud",
+        "desc": "Energy shield/evasion hybrid defenses, action speed and elusive/dot setups.",
+        "artUrl": "./trickster.png"
+      }
+    ]
+  },
+  {
+    "id": "witch",
+    "name": "Witch",
+    "role": "Intelligence \u2022 Minions, Elemental Spells, Curses & Chaos",
+    "ascendancies": [
+      {
+        "name": "Necromancer",
+        "artTone": "Bone & Soul Teal-Violet",
+        "desc": "Minion offense/defense, offering buffs, corpses and summoning mastery.",
+        "artUrl": "./necromancer.png"
+      },
+      {
+        "name": "Occultist",
+        "artTone": "Void Crimson & Hex Violet",
+        "desc": "Curses, chaos explosions, cold/es scaling and power charge stacking.",
+        "artUrl": "./occultist.png"
+      },
+      {
+        "name": "Elementalist",
+        "artTone": "Prismatic Flame & Storm",
+        "desc": "Golems, elemental confluxes, exposure, shocks/ignites and herald scaling.",
+        "artUrl": "./elementalist.png"
+      }
+    ]
+  },
+  {
+    "id": "templar",
+    "name": "Templar",
+    "role": "Strength / Intelligence \u2022 Spells, Totems, Mana & Auras",
+    "ascendancies": [
+      {
+        "name": "Inquisitor",
+        "artTone": "Sacred Gold & Sunfire",
+        "desc": "Critical strikes ignoring resistances, consecrated ground and hybrid spell/attack play.",
+        "artUrl": "./inquisitor.png"
+      },
+      {
+        "name": "Hierophant",
+        "artTone": "Arcane Sapphire & Relic Gold",
+        "desc": "Mana stacking, mind over matter, totems, brands and arcane surge scaling.",
+        "artUrl": "./hierophant.png"
+      },
+      {
+        "name": "Guardian",
+        "artTone": "Aegis Silver & Bastion Blue",
+        "desc": "Relic buffs, party/minion auras, block and defensive sentinel support.",
+        "artUrl": "./guardian.png"
+      }
+    ]
+  },
+  {
+    "id": "scion",
+    "name": "Scion",
+    "role": "Strength / Dexterity / Intelligence \u2022 Hybrid & Relics",
+    "ascendancies": [
+      {
+        "name": "Ascendant",
+        "artTone": "Prismatic Ivory & Astral Gold",
+        "desc": "Passive tree starting flexibility and hybrid ascendancy node combinations.",
+        "artUrl": "./ascendant.png"
+      },
+      {
+        "name": "Reliquarian",
+        "artTone": "Reliquary Bronze & Amber",
+        "desc": "Unique item relic powers and specialized build combinations.",
+        "artUrl": "./reliquarian.png"
+      },
+      {
+        "name": "Luminary",
+        "artTone": "Radiant Gold & Starlight",
+        "desc": "Link/support and specialized hybrid mechanics.",
+        "artUrl": "./luminary.png"
+      }
+    ]
+  }
+];
+
+    function ascKey(classId, ascName) {
+      return `${classId}__${ascName}`;
+    }
+
+    function ascDomId(classId, ascName) {
+      return `asc-${classId}-${ascName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    }
+
+    function makeEmptyRow() {
+      return { name: "", skill: "", link1: "", link2: "" };
+    }
+
+    function getDefaultState() {
+      const state = { buildsByAsc: {} };
+      POE1_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          state.buildsByAsc[key] = Array.from({ length: INITIAL_ROWS_PER_ASCENDANCY }, makeEmptyRow);
+        });
+      });
+      return state;
+    }
+
+    function normalizeRow(raw) {
+      const r = raw && typeof raw === "object" ? raw : {};
+      const skill = typeof r.skill === "string" ? r.skill : "";
+      return {
+        name: typeof r.name === "string" ? r.name : "",
+        skill,
+        link1: typeof r.link1 === "string" ? r.link1 : "",
+        link2: typeof r.link2 === "string" ? r.link2 : ""
+      };
+    }
+
+    function applyInitialBuilds(targetState) {
+      if (!INITIAL_BUILDS || typeof INITIAL_BUILDS !== "object") return targetState;
+      Object.keys(INITIAL_BUILDS).forEach((key) => {
+        if (!Object.prototype.hasOwnProperty.call(targetState.buildsByAsc, key)) return;
+        const rawList = INITIAL_BUILDS[key];
+        if (!Array.isArray(rawList) || !rawList.length) return;
+        const normalized = rawList.map(normalizeRow);
+        while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) {
+          normalized.push(makeEmptyRow());
+        }
+        targetState.buildsByAsc[key] = normalized;
+      });
+      return targetState;
+    }
+
+    function loadSavedState() {
+      const fallback = applyInitialBuilds(getDefaultState());
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return fallback;
+
+        const merged = applyInitialBuilds(getDefaultState());
+        if (parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
+          Object.keys(merged.buildsByAsc).forEach((key) => {
+            if (Array.isArray(parsed.buildsByAsc[key])) {
+              const rows = parsed.buildsByAsc[key].map(normalizeRow);
+              merged.buildsByAsc[key] = rows.length ? rows : [makeEmptyRow()];
+            }
+          });
+        }
+        return merged;
+      } catch (_err) {
+        return fallback;
+      }
+    }
+
+    let appState = loadSavedState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_err) {}
+    }
+
+    function openArtDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) { reject(new Error("IndexedDB unavailable")); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSetArt(key, dataUrl) {
+      memoryArtUrls[key] = dataUrl;
+      try {
+        const db = await openArtDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataUrl, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_err) {}
+    }
+
+    async function idbGetAllArt() {
+      try {
+        const db = await openArtDb();
+        const entries = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const keysReq = store.getAllKeys();
+          const valsReq = store.getAll();
+          tx.oncomplete = () => resolve({ keys: keysReq.result || [], vals: valsReq.result || [] });
+          tx.onerror = () => reject(tx.error);
+        });
+        entries.keys.forEach((k, idx) => {
+          if (typeof k === "string" && typeof entries.vals[idx] === "string") {
+            memoryArtUrls[k] = entries.vals[idx];
+          }
+        });
+      } catch (_err) {}
+    }
+
+    async function idbClearArt() {
+      Object.keys(memoryArtUrls).forEach((k) => delete memoryArtUrls[k]);
+      try {
+        const db = await openArtDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_err) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      if (/^(https?:\/\/|\/\/|\/|\.|data:image\/)/i.test(trimmed)) return trimmed;
+      if (/^[a-zA-Z0-9._-]+(\/[a-zA-Z0-9._-]+)*(\?.*)?$/.test(trimmed)) return trimmed;
+      if (/^[\w.-]+\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(trimmed)) return trimmed;
+      return "";
+    }
+
+    function isRowFilled(row) {
+      return Boolean(
+        (row.name || "").trim() ||
+        (row.skill || "").trim() ||
+        (row.link1 || "").trim() ||
+        (row.link2 || "").trim()
+      );
+    }
+
+    function getCardElementByKey(key) {
+      return document.querySelector(`.ascendancy-card[data-asc-key="${CSS.escape(key)}"]`);
+    }
+
+    function getSidebarLinkByKey(key) {
+      return document.querySelector(`.asc-sidebar-link[data-asc-key="${CSS.escape(key)}"]`);
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: h * 360, s, l };
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(1, s));
+      l = Math.max(0, Math.min(1, l));
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (h < 60) { r1 = c; g1 = x; }
+      else if (h < 120) { r1 = x; g1 = c; }
+      else if (h < 180) { g1 = c; b1 = x; }
+      else if (h < 240) { g1 = x; b1 = c; }
+      else if (h < 300) { r1 = x; b1 = c; }
+      else { r1 = c; b1 = x; }
+      return { r: Math.round((r1 + m) * 255), g: Math.round((g1 + m) * 255), b: Math.round((b1 + m) * 255) };
+    }
+
+    function rgbToHex(r, g, b) {
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function buildPaletteFromRgb(r, g, b) {
+      const hsl = rgbToHsl(r, g, b);
+      const sat = Math.max(0.42, Math.min(0.82, hsl.s * 1.15 + 0.12));
+      const accentRgb = hslToRgb(hsl.h, sat, Math.max(0.42, Math.min(0.58, hsl.l)));
+      const brightRgb = hslToRgb(hsl.h, Math.min(0.88, sat * 0.9), Math.max(0.74, Math.min(0.88, hsl.l + 0.28)));
+      const borderRgb = hslToRgb(hsl.h, Math.min(0.78, sat * 0.85), 0.24);
+      return {
+        accent: rgbToHex(accentRgb.r, accentRgb.g, accentRgb.b),
+        bright: rgbToHex(brightRgb.r, brightRgb.g, brightRgb.b),
+        border: rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b),
+        glow: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.20)`,
+        tint: `rgba(${accentRgb.r}, ${accentRgb.g}, ${accentRgb.b}, 0.11)`
+      };
+    }
+
+    function extractPaletteFromImageElement(imgEl) {
+      try {
+        if (!imgEl || !imgEl.complete || !imgEl.naturalWidth || !imgEl.naturalHeight) return null;
+        const canvas = document.createElement("canvas");
+        const size = 48;
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return null;
+        ctx.drawImage(imgEl, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        const buckets = new Array(36).fill(null).map(() => ({ weight: 0, r: 0, g: 0, b: 0 }));
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const hsl = rgbToHsl(r, g, b);
+          if (hsl.l < 0.11 || hsl.l > 0.92) continue;
+          const weight = (0.25 + hsl.s * 2.4) * Math.max(0.35, 1 - Math.abs(hsl.l - 0.5) * 0.7);
+          const idx = Math.floor((((hsl.h % 360) + 360) % 360) / 10) % 36;
+          buckets[idx].weight += weight;
+          buckets[idx].r += r * weight;
+          buckets[idx].g += g * weight;
+          buckets[idx].b += b * weight;
+        }
+        let best = null;
+        for (const bkt of buckets) {
+          if (bkt.weight > 0 && (!best || bkt.weight > best.weight)) best = bkt;
+        }
+        if (!best) return null;
+        return buildPaletteFromRgb(best.r / best.weight, best.g / best.weight, best.b / best.weight);
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function applyPaletteToCard(cardEl, palette) {
+      if (!cardEl) return;
+      if (palette) {
+        cardEl.style.setProperty("--card-accent", palette.accent);
+        cardEl.style.setProperty("--card-bright", palette.bright);
+        cardEl.style.setProperty("--card-glow", palette.glow);
+        cardEl.style.setProperty("--card-tint", palette.tint);
+        cardEl.style.setProperty("--card-border", palette.border);
+        cardEl.classList.add("has-custom-palette");
+      } else {
+        cardEl.style.removeProperty("--card-accent");
+        cardEl.style.removeProperty("--card-bright");
+        cardEl.style.removeProperty("--card-glow");
+        cardEl.style.removeProperty("--card-tint");
+        cardEl.style.removeProperty("--card-border");
+        cardEl.classList.remove("has-custom-palette");
+      }
+    }
+
+    function applyPaletteToBody(palette, key) {
+      const body = document.body;
+      if (palette) {
+        body.style.setProperty("--theme-accent", palette.accent);
+        body.style.setProperty("--theme-bright", palette.bright);
+        body.style.setProperty("--theme-glow", palette.glow);
+        body.style.setProperty("--theme-tint", palette.tint);
+        body.style.setProperty("--theme-border", palette.border);
+        body.setAttribute("data-active-asc", key || "custom");
+      } else {
+        body.style.removeProperty("--theme-accent");
+        body.style.removeProperty("--theme-bright");
+        body.style.removeProperty("--theme-glow");
+        body.style.removeProperty("--theme-tint");
+        body.style.removeProperty("--theme-border");
+        body.setAttribute("data-active-asc", key || "neutral");
+      }
+    }
+
+    function syncCardVisualArt(key, artSrc) {
+      const cardEl = getCardElementByKey(key);
+      if (!cardEl) return;
+      const bgLayer = cardEl.querySelector(".ascendancy-card-bg-layer");
+      const artImg = cardEl.querySelector(".ascendancy-art");
+      const placeholder = cardEl.querySelector(".art-placeholder-label");
+      const badge = cardEl.querySelector(".art-change-badge");
+      const safeSrc = sanitizeUrl(artSrc);
+
+      if (safeSrc) {
+        if (bgLayer) bgLayer.style.backgroundImage = `url("${escapeAttr(safeSrc)}")`;
+        cardEl.classList.add("has-bg-art");
+        if (artImg) {
+          artImg.onload = () => {
+            const extracted = extractPaletteFromImageElement(artImg);
+            if (extracted) {
+              memoryPalettes[key] = extracted;
+              applyPaletteToCard(cardEl, extracted);
+              if (hoveredOrScrolledAscKey === key) applyPaletteToBody(extracted, key);
+            }
+          };
+          artImg.src = safeSrc;
+          artImg.style.display = "block";
+        }
+        if (placeholder) placeholder.style.display = "none";
+        if (badge) badge.textContent = "Change Art";
+      } else {
+        delete memoryPalettes[key];
+        applyPaletteToCard(cardEl, null);
+        if (bgLayer) bgLayer.style.backgroundImage = "";
+        cardEl.classList.remove("has-bg-art");
+        if (artImg) { artImg.removeAttribute("src"); artImg.style.display = "none"; }
+        if (placeholder) placeholder.style.display = "flex";
+        if (badge) badge.textContent = "Import Art";
+      }
+    }
+
+    function setActiveAscendancyTheme(key) {
+      const targetKey = key || "";
+      hoveredOrScrolledAscKey = targetKey;
+      document.querySelectorAll(".ascendancy-card.is-focused").forEach((el) => el.classList.remove("is-focused"));
+      document.querySelectorAll(".asc-sidebar-link.is-active").forEach((el) => el.classList.remove("is-active"));
+      if (!targetKey) { applyPaletteToBody(null, "neutral"); return; }
+      const cardEl = getCardElementByKey(targetKey);
+      if (cardEl) cardEl.classList.add("is-focused");
+      const sidebarLink = getSidebarLinkByKey(targetKey);
+      if (sidebarLink) sidebarLink.classList.add("is-active");
+      applyPaletteToBody(memoryPalettes[targetKey] || null, targetKey);
+    }
+
+    function smoothScrollToElement(targetEl, duration = 680) {
+      if (!targetEl) return;
+      const rect = targetEl.getBoundingClientRect();
+      const scrollMarginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 72;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = Math.max(0, Math.min(maxScroll, rect.top + window.scrollY - scrollMarginTop));
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      if (Math.abs(distance) < 2) return;
+      let startTime = null;
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function step(now) {
+        if (startTime === null) startTime = now;
+        const progress = Math.min(1, (now - startTime) / duration);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function focusAndScrollToAscendancy(key) {
+      if (!key) return;
+      setActiveAscendancyTheme(key);
+      const cardEl = getCardElementByKey(key);
+      if (cardEl) smoothScrollToElement(cardEl, 680);
+    }
+
+    function renderLinkCell(rawUrl, fallbackLabel) {
+      const safe = sanitizeUrl(rawUrl);
+      if (!safe) return `<span class="empty-cell">—</span>`;
+      return `<a class="build-link" href="${escapeAttr(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(fallbackLabel)}</a>`;
+    }
+
+    function renderRowHtml(rowIndex, row, displayOnly) {
+      if (displayOnly) {
+        return `
+          <tr data-row-index="${rowIndex}">
+            <td>${row.name.trim() ? escapeHtml(row.name.trim()) : `<span class="empty-cell">—</span>`}</td>
+            <td>${row.skill.trim() ? escapeHtml(row.skill.trim()) : `<span class="empty-cell">—</span>`}</td>
+            <td>${renderLinkCell(row.link1, "Build Link")}</td>
+            <td>${renderLinkCell(row.link2, "Guide / Planner")}</td>
+          </tr>
+        `;
+      }
+      return `
+        <tr data-row-index="${rowIndex}">
+          <td><input type="text" class="cell-input" data-field="name" value="${escapeAttr(row.name)}" placeholder="Build name..." aria-label="Build name" /></td>
+          <td><input type="text" class="cell-input" data-field="skill" value="${escapeAttr(row.skill)}" placeholder="Main skill..." aria-label="Main skill" /></td>
+          <td><input type="url" class="cell-input" data-field="link1" value="${escapeAttr(row.link1)}" placeholder="https://..." aria-label="Build link 1" /></td>
+          <td><input type="url" class="cell-input" data-field="link2" value="${escapeAttr(row.link2)}" placeholder="https://..." aria-label="Build link 2" /></td>
+        </tr>
+      `;
+    }
+
+    function renderAscendancyCardHtml(classObj, asc, displayOnly) {
+      const key = ascKey(classObj.id, asc.name);
+      const domId = ascDomId(classObj.id, asc.name);
+      const allRows = appState.buildsByAsc[key] || [makeEmptyRow()];
+      const rowsToRender = displayOnly ? allRows.filter(isRowFilled) : allRows;
+      const artSrc = sanitizeUrl(memoryArtUrls[key] || asc.artUrl || "");
+      const hasArt = Boolean(artSrc);
+      const palette = memoryPalettes[key];
+      const styleVars = palette
+        ? `--card-accent:${palette.accent};--card-bright:${palette.bright};--card-glow:${palette.glow};--card-tint:${palette.tint};--card-border:${palette.border};`
+        : "";
+      const cardClasses = [
+        "ascendancy-card",
+        hasArt ? "has-bg-art" : "",
+        palette ? "has-custom-palette" : "",
+        hoveredOrScrolledAscKey === key ? "is-focused" : ""
+      ].filter(Boolean).join(" ");
+      const bgStyle = hasArt ? `background-image: url(&quot;${escapeAttr(artSrc)}&quot;);` : "";
+
+      let bodyContent = "";
+      if (displayOnly && rowsToRender.length === 0) {
+        bodyContent = `<div class="empty-builds-msg">No builds listed yet for ${escapeHtml(asc.name)}.</div>`;
+      } else {
+        const trHtml = rowsToRender.map((row, idx) => renderRowHtml(idx, row, displayOnly)).join("");
+        bodyContent = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Build Name</th>
+                  <th style="width: 26%;">Main Skill</th>
+                  <th style="width: 25%;">Build Link</th>
+                  <th style="width: 25%;">Guide / Planner</th>
+                </tr>
+              </thead>
+              <tbody>${trHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const addBtnHtml = displayOnly
+        ? ""
+        : `<div class="row-actions"><button type="button" class="btn-add" data-action="add-row">+ Add Build Row</button></div>`;
+
+      return `
+        <article class="${cardClasses}" id="${escapeAttr(domId)}" data-asc-key="${escapeAttr(key)}"${styleVars ? ` style="${escapeAttr(styleVars)}"` : ""}>
+          <div class="ascendancy-card-bg-layer" aria-hidden="true"${bgStyle ? ` style="${bgStyle}"` : ""}></div>
+          <div class="ascendancy-card-scrim" aria-hidden="true"></div>
+          <div class="ascendancy-top">
+            <div class="ascendancy-art-box" data-action="pick-art" title="Click to import ascendancy artwork">
+              <img class="ascendancy-art" alt="${escapeAttr(asc.name)} artwork" loading="lazy" decoding="async" ${hasArt ? `src="${escapeAttr(artSrc)}"` : `style="display:none;"`} />
+              <div class="art-placeholder-label" style="${hasArt ? "display:none;" : ""}">
+                <strong>${escapeHtml(asc.name)} Art</strong>
+                <span>${escapeHtml(asc.artTone)}</span>
+              </div>
+              <span class="art-change-badge">${hasArt ? "Change Art" : "Import Art"}</span>
+            </div>
+            <div class="ascendancy-info">
+              <h3 class="ascendancy-name">${escapeHtml(asc.name)}</h3>
+              <p class="ascendancy-desc">${escapeHtml(asc.desc)}</p>
+            </div>
+          </div>
+          ${bodyContent}
+          ${addBtnHtml}
+        </article>
+      `;
+    }
+
+    function renderSidebar() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (!sidebar) return;
+      sidebar.innerHTML = POE1_CLASSES.map((cls) => {
+        const linksHtml = cls.ascendancies.map((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          const domId = ascDomId(cls.id, asc.name);
+          const activeClass = hoveredOrScrolledAscKey === key ? " is-active" : "";
+          return `<li><a href="#${escapeAttr(domId)}" class="asc-sidebar-link${activeClass}" data-asc-key="${escapeAttr(key)}" data-target-id="${escapeAttr(domId)}">${escapeHtml(asc.name)}</a></li>`;
+        }).join("");
+        return `
+          <div class="asc-sidebar-group">
+            <div class="asc-sidebar-class">${escapeHtml(cls.name)}</div>
+            <ul class="asc-sidebar-list">${linksHtml}</ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPickerOptions() {
+      const picker = document.getElementById("asc-picker");
+      if (!picker) return;
+      const currentVal = picker.value;
+      const options = [`<option value="">-- Jump to Ascendancy --</option>`];
+      POE1_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = ascKey(cls.id, asc.name);
+          options.push(`<option value="${escapeAttr(key)}">${escapeHtml(cls.name)} — ${escapeHtml(asc.name)}</option>`);
+        });
+      });
+      picker.innerHTML = options.join("");
+      if (currentVal) picker.value = currentVal;
+    }
+
+    function renderApp() {
+      document.body.classList.toggle("visitor-mode", isDisplayOnlyMode);
+      const modeBtn = document.getElementById("toggle-mode-btn");
+      if (modeBtn) {
+        if (isDisplayOnlyMode) {
+          modeBtn.textContent = "Edit Builds (Editor)";
+          modeBtn.classList.add("active");
+        } else {
+          modeBtn.textContent = "Display Builds (Visitor)";
+          modeBtn.classList.remove("active");
+        }
+      }
+      renderSidebar();
+      renderPickerOptions();
+      const root = document.getElementById("index-root");
+      if (!root) return;
+      root.innerHTML = POE1_CLASSES.map((cls) => {
+        const cardsHtml = cls.ascendancies.map((asc) => renderAscendancyCardHtml(cls, asc, isDisplayOnlyMode)).join("");
+        return `
+          <section class="class-section" id="class-${escapeAttr(cls.id)}">
+            <div class="class-header">
+              <h2 class="class-title">${escapeHtml(cls.name)}</h2>
+              <span class="class-meta">${escapeHtml(cls.role)}</span>
+            </div>
+            <div class="ascendancies-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      root.querySelectorAll("img.ascendancy-art[src]").forEach((imgEl) => {
+        const cardEl = imgEl.closest(".ascendancy-card");
+        const key = cardEl ? cardEl.getAttribute("data-asc-key") : "";
+        if (!key) return;
+        const onLoaded = () => {
+          const extracted = extractPaletteFromImageElement(imgEl);
+          if (extracted) {
+            memoryPalettes[key] = extracted;
+            applyPaletteToCard(cardEl, extracted);
+            if (hoveredOrScrolledAscKey === key) applyPaletteToBody(extracted, key);
+          }
+        };
+        if (imgEl.complete && imgEl.naturalWidth > 0) onLoaded();
+        else imgEl.addEventListener("load", onLoaded, { once: true });
+      });
+    }
+
+    function triggerVisitorHtmlDownload() {
+      const htmlString = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "poe1-build-index-visitor.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function triggerVisitorPdfExport() {
+      const wasEditor = !isDisplayOnlyMode;
+      if (wasEditor) { isDisplayOnlyMode = true; renderApp(); }
+      setTimeout(() => {
+        window.print();
+        if (wasEditor) setTimeout(() => { isDisplayOnlyMode = false; renderApp(); }, 250);
+      }, 120);
+    }
+
+    function bindEvents() {
+      const settingsAnchor = document.getElementById("settings-anchor");
+      const settingsToggleBtn = document.getElementById("settings-toggle-btn");
+      function setSettingsMenuOpen(open) {
+        if (!settingsAnchor || !settingsToggleBtn) return;
+        settingsAnchor.classList.toggle("is-open", Boolean(open));
+        settingsToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      if (settingsToggleBtn) {
+        settingsToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setSettingsMenuOpen(!(settingsAnchor && settingsAnchor.classList.contains("is-open")));
+        });
+      }
+      document.addEventListener("click", (e) => {
+        if (settingsAnchor && settingsAnchor.classList.contains("is-open") && !settingsAnchor.contains(e.target)) {
+          setSettingsMenuOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setSettingsMenuOpen(false);
+      });
+
+      const sidebar = document.getElementById("asc-sidebar");
+      if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+          const link = e.target.closest(".asc-sidebar-link");
+          if (!link) return;
+          e.preventDefault();
+          const key = link.getAttribute("data-asc-key") || "";
+          const targetId = link.getAttribute("data-target-id") || "";
+          setActiveAscendancyTheme(key);
+          const targetEl = targetId ? document.getElementById(targetId) : getCardElementByKey(key);
+          if (targetEl) smoothScrollToElement(targetEl, 680);
+        });
+      }
+
+      const picker = document.getElementById("asc-picker");
+      if (picker) picker.addEventListener("change", () => { if (picker.value) focusAndScrollToAscendancy(picker.value); });
+
+      const resetThemeBtn = document.getElementById("reset-theme-btn");
+      if (resetThemeBtn) {
+        resetThemeBtn.addEventListener("click", () => {
+          if (picker) picker.value = "";
+          setActiveAscendancyTheme("");
+          smoothScrollToElement(document.getElementById("top-hero"), 550);
+        });
+      }
+
+      const toggleModeBtn = document.getElementById("toggle-mode-btn");
+      if (toggleModeBtn) {
+        toggleModeBtn.addEventListener("click", () => { isDisplayOnlyMode = !isDisplayOnlyMode; renderApp(); });
+      }
+
+      const exportHtmlBtn = document.getElementById("export-html-btn");
+      if (exportHtmlBtn) exportHtmlBtn.addEventListener("click", triggerVisitorHtmlDownload);
+
+      const exportPdfBtn = document.getElementById("export-pdf-btn");
+      if (exportPdfBtn) exportPdfBtn.addEventListener("click", triggerVisitorPdfExport);
+
+      const clearBtn = document.getElementById("clear-storage-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", async () => {
+          if (!window.confirm("Reset all build rows and imported ascendancy art?")) return;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_err) {}
+          await idbClearArt();
+          Object.keys(memoryPalettes).forEach((k) => delete memoryPalettes[k]);
+          appState = getDefaultState();
+          setActiveAscendancyTheme("");
+          renderApp();
+        });
+      }
+
+      const fileInput = document.getElementById("art-file-input");
+      if (fileInput) {
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          const targetKey = pendingUploadAscKey;
+          fileInput.value = ""; pendingUploadAscKey = "";
+          if (!file || !targetKey) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const dataUrl = typeof reader.result === "string" ? reader.result : "";
+            if (!dataUrl) return;
+            await idbSetArt(targetKey, dataUrl);
+            syncCardVisualArt(targetKey, dataUrl);
+            setActiveAscendancyTheme(targetKey);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const root = document.getElementById("index-root");
+      if (root) {
+        root.addEventListener("click", (e) => {
+          const addBtn = e.target.closest('[data-action="add-row"]');
+          if (addBtn) {
+            if (isDisplayOnlyMode) return;
+            const key = addBtn.closest(".ascendancy-card")?.getAttribute("data-asc-key") || "";
+            if (!key) return;
+            if (!Array.isArray(appState.buildsByAsc[key])) appState.buildsByAsc[key] = [];
+            appState.buildsByAsc[key].push(makeEmptyRow());
+            saveState();
+            renderApp();
+            return;
+          }
+          const artBox = e.target.closest('[data-action="pick-art"]');
+          if (artBox) {
+            if (isDisplayOnlyMode) return;
+            const key = artBox.closest(".ascendancy-card")?.getAttribute("data-asc-key") || "";
+            if (!key) return;
+            pendingUploadAscKey = key;
+            if (fileInput) fileInput.click();
+          }
+        });
+
+        root.addEventListener("input", (e) => {
+          if (isDisplayOnlyMode) return;
+          const input = e.target.closest(".cell-input");
+          if (!input) return;
+          const card = input.closest(".ascendancy-card");
+          const tr = input.closest("tr[data-row-index]");
+          if (!card || !tr) return;
+          const key = card.getAttribute("data-asc-key");
+          const rowIdx = Number(tr.getAttribute("data-row-index"));
+          const field = input.getAttribute("data-field");
+          if (!key || Number.isNaN(rowIdx) || !field || !appState.buildsByAsc[key]?.[rowIdx]) return;
+          appState.buildsByAsc[key][rowIdx][field] = input.value;
+          saveState();
+        });
+
+        root.addEventListener("mouseover", (e) => {
+          const card = e.target.closest(".ascendancy-card");
+          const key = card ? card.getAttribute("data-asc-key") || "" : "";
+          if (key && key !== hoveredOrScrolledAscKey) setActiveAscendancyTheme(key);
+        });
+      }
+
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          scrollTicking = false;
+          const cards = Array.from(document.querySelectorAll(".ascendancy-card"));
+          if (!cards.length) return;
+          const threshold = window.innerHeight * 0.35;
+          let currentKey = "";
+          for (const card of cards) {
+            const rect = card.getBoundingClientRect();
+            if (rect.top <= threshold && rect.bottom >= 80) currentKey = card.getAttribute("data-asc-key") || "";
+          }
+          if (currentKey && currentKey !== hoveredOrScrolledAscKey) setActiveAscendancyTheme(currentKey);
+        });
+      }, { passive: true });
+    }
+
+    async function loadExternalBuildsJson() {
+      try {
+        const res = await fetch("./builds.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object" || Array.isArray(data)) return;
+
+        let localOverride = null;
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) localOverride = JSON.parse(rawLocal);
+        } catch (_err) {}
+
+        const nextState = getDefaultState();
+        Object.keys(data).forEach((key) => {
+          if (!Object.prototype.hasOwnProperty.call(nextState.buildsByAsc, key)) return;
+          const rawList = data[key];
+          if (!Array.isArray(rawList) || !rawList.length) return;
+          const normalized = rawList.map(normalizeRow);
+          while (normalized.length < INITIAL_ROWS_PER_ASCENDANCY) normalized.push(makeEmptyRow());
+          nextState.buildsByAsc[key] = normalized;
+        });
+
+        if (localOverride && localOverride.buildsByAsc && typeof localOverride.buildsByAsc === "object") {
+          Object.keys(localOverride.buildsByAsc).forEach((key) => {
+            if (!Object.prototype.hasOwnProperty.call(nextState.buildsByAsc, key)) return;
+            const localRows = localOverride.buildsByAsc[key];
+            if (Array.isArray(localRows) && localRows.some(isRowFilled)) {
+              nextState.buildsByAsc[key] = localRows.map(normalizeRow);
+            }
+          });
+        }
+
+        appState = nextState;
+      } catch (_err) {}
+    }
+
+    async function init() {
+      bindEvents();
+      await loadExternalBuildsJson();
+      renderApp();
+      await idbGetAllArt();
+      Object.keys(memoryArtUrls).forEach((key) => syncCardVisualArt(key, memoryArtUrls[key]));
+      if (hoveredOrScrolledAscKey && memoryPalettes[hoveredOrScrolledAscKey]) {
+        applyPaletteToBody(memoryPalettes[hoveredOrScrolledAscKey], hoveredOrScrolledAscKey);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
