@@ -1,24 +1,34 @@
 {
   "witch__Elementalist": [
     {
-      "name": "Exemple Elementalist Build",
+      "name": "Arc Elementalist",
       "skill": "Arc",
       "link1": "https://poe.ninja/builds",
       "link2": "https://maxroll.gg/poe"
+    },
+    {
+      "name": "Detonate Dead Elementalist",
+      "skill": "Detonate Dead",
+      "link1": "https://poe.ninja/builds",
+      "link2": ""
+    },
+    {
+      "name": "Lightning Conduit Elementalist",
+      "skill": "Lightning Conduit",
+      "link1": "https://poe.ninja/builds",
+      "link2": ""
     }
   ],
   "marauder__Chieftain": [
     {
-      "name": "Exemple Chieftain Build",
+      "name": "Righteous Fire Chieftain",
       "skill": "Righteous Fire",
       "link1": "https://pohx.net",
       "link2": ""
-    }
-  ],
-  "ranger__Deadeye": [
+    },
     {
-      "name": "Exemple Deadeye Build",
-      "skill": "Lightning Arrow",
+      "name": "Earthshatter Chieftain",
+      "skill": "Earthshatter",
       "link1": "https://poe.ninja/builds",
       "link2": ""
     }
