@@ -1,0 +1,26 @@
+{
+  "witch__Elementalist": [
+    {
+      "name": "Exemple Elementalist Build",
+      "skill": "Arc",
+      "link1": "https://poe.ninja/builds",
+      "link2": "https://maxroll.gg/poe"
+    }
+  ],
+  "marauder__Chieftain": [
+    {
+      "name": "Exemple Chieftain Build",
+      "skill": "Righteous Fire",
+      "link1": "https://pohx.net",
+      "link2": ""
+    }
+  ],
+  "ranger__Deadeye": [
+    {
+      "name": "Exemple Deadeye Build",
+      "skill": "Lightning Arrow",
+      "link1": "https://poe.ninja/builds",
+      "link2": ""
+    }
+  ]
+}
