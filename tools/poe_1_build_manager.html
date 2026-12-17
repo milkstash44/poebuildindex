@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 1 Build Manager — Gestionnaire de Builds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       THÈME DARK FANTASY ARPG (OBSIDIENNE, BRONZE, OR ANCIEN & FER)
+       ========================================================================= */
+    :root {
+      --theme-accent: #c88a3c;
+      --theme-bright: #f5d39b;
+      --theme-glow: rgba(200, 138, 60, 0.16);
+      --theme-tint: rgba(200, 138, 60, 0.08);
+      --theme-border: #61431d;
+
+      --bg-abyss: #050505;
+      --bg-panel: #0e0d0c;
+      --bg-panel-elevated: #151311;
+      --bg-input: #070606;
+      --border-iron: #24201c;
+      --text-primary: #eae3d7;
+      --text-secondary: #a59b8c;
+      --text-muted: #6e665a;
+      --success-color: #38a868;
+      --danger-color: #c93b2b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--theme-glow), transparent 60%),
+        radial-gradient(circle at 12% 30%, var(--theme-tint), transparent 45%),
+        radial-gradient(circle at 88% 75%, var(--theme-tint), transparent 45%),
+        linear-gradient(180deg, #070606 0%, #040404 100%);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       EN-TÊTE & LOGO SANS DÉFORMATION
+       ========================================================================= */
+    .hero {
+      border-bottom: 1px solid var(--theme-border);
+      background: linear-gradient(180deg, rgba(18, 15, 12, 0.98), rgba(6, 5, 5, 0.99));
+      padding: 1.7rem 1.25rem 1.35rem;
+      text-align: center;
+    }
+
+    .hero-logo {
+      display: block;
+      max-width: min(340px, 80vw);
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 0.5rem;
+      object-fit: contain;
+    }
+
+    .hero::after {
+      content: "";
+      display: block;
+      width: min(640px, 88%);
+      height: 1px;
+      margin: 1.1rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--theme-accent), transparent);
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--theme-bright);
+      text-shadow: 0 2px 24px var(--theme-glow);
+    }
+
+    .hero-subtitle {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 78ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================================================================
+       CONTENEUR GLOBAL & BARRE D'ACTIONS
+       ========================================================================= */
+    .app-wrap {
+      max-width: 1580px;
+      margin: 1.15rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .toolbar-panel {
+      background: rgba(14, 13, 12, 0.96);
+      border: 1px solid var(--theme-border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quick-jump-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .quick-jump-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-poe {
+      background: var(--bg-panel-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 4px;
+      padding: 0.5rem 0.82rem;
+      font-family: "Cinzel", serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.16s ease;
+    }
+
+    .btn-poe:hover {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+    }
+
+    .btn-poe.primary {
+      border-color: var(--theme-accent);
+      color: var(--theme-bright);
+      background: linear-gradient(180deg, rgba(42, 31, 18, 0.96), rgba(18, 15, 12, 0.99));
+      box-shadow: 0 0 14px var(--theme-glow);
+    }
+
+    .btn-poe.danger:hover {
+      border-color: var(--danger-color);
+      color: #ffa59c;
+    }
+
+    .search-input {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 4px;
+      padding: 0.5rem 0.78rem;
+      font-size: 0.88rem;
+      min-width: min(250px, 100%);
+      font-family: inherit;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--theme-accent);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .status-bar {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 4px;
+      border: 1px solid var(--theme-border);
+      background: rgba(18, 16, 13, 0.94);
+      color: var(--theme-bright);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .status-bar.visible { display: flex; }
+    .status-bar.error {
+      border-color: var(--danger-color);
+      color: #ffb4ab;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(56, 168, 104, 0.18);
+      border: 1px solid rgba(56, 168, 104, 0.5);
+      color: #b7f5d0;
+      margin-right: 0.5rem;
+    }
+
+    .status-bar.error .status-badge {
+      background: rgba(201, 59, 43, 0.2);
+      border-color: rgba(201, 59, 43, 0.55);
+      color: #ffb4ab;
+    }
+
+    /* =========================================================================
+       FORMULAIRE D'AJOUT RAPIDE + APERÇU JSON EN DIRECT
+       ========================================================================= */
+    .composer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1120px) {
+      .composer-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: linear-gradient(180deg, rgba(17, 15, 13, 0.97), rgba(10, 9, 8, 0.99));
+      border: 1px solid var(--theme-border);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .panel-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .panel-title {
+      font-family: "Cinzel", serif;
+      font-size: 1rem;
+      color: var(--theme-bright);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .panel-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .form-grid-2.first-row {
+      margin-top: 0;
+    }
+
+    .field-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 820px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .field-span-2 { grid-column: auto; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .field label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .poe-select,
+    .poe-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 4px;
+      padding: 0.52rem 0.7rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .poe-select option,
+    .poe-select optgroup {
+      background: #0e0d0c;
+      color: #eae3d7;
+    }
+
+    .poe-select optgroup {
+      color: var(--theme-bright);
+      font-weight: 700;
+    }
+
+    .poe-input::placeholder { color: var(--text-muted); }
+    .poe-select:focus,
+    .poe-input:focus {
+      outline: none;
+      border-color: var(--theme-accent);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .form-actions {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .key-badge {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .key-badge code {
+      color: var(--theme-bright);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+    }
+
+    .live-json-body.collapsed {
+      display: none;
+    }
+
+    .live-json-pre {
+      width: 100%;
+      min-height: 215px;
+      max-height: 300px;
+      overflow: auto;
+      background: var(--bg-input);
+      color: #e6dfd3;
+      border: 1px solid var(--border-iron);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.42;
+      white-space: pre;
+    }
+
+    /* =========================================================================
+       MODALE FALLBACK "COLLER JSON" (QUAND LE PRESSE-PAPIERS EST BLOQUÉ)
+       ========================================================================= */
+    .paste-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .paste-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .paste-modal-card {
+      width: min(720px, 100%);
+      background: linear-gradient(180deg, #161310, #0c0b0a);
+      border: 1px solid var(--theme-accent);
+      border-radius: 6px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .paste-modal-textarea {
+      width: 100%;
+      min-height: 230px;
+      max-height: 50vh;
+      resize: vertical;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .paste-modal-textarea:focus {
+      outline: none;
+      border-color: var(--theme-accent);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .paste-modal-error {
+      font-size: 0.82rem;
+      color: #ffb4ab;
+      background: rgba(201, 59, 43, 0.14);
+      border: 1px solid rgba(201, 59, 43, 0.45);
+      border-radius: 4px;
+      padding: 0.5rem 0.7rem;
+      display: none;
+    }
+
+    .paste-modal-error.visible {
+      display: block;
+    }
+
+    .paste-modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem;
+    }
+
+    /* =========================================================================
+       NAVIGATION LATÉRALE + LISTE DES CLASSES & ASCENDANCES
+       ========================================================================= */
+    .page-shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.65rem;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 1.4rem 1.25rem 3.5rem;
+    }
+
+    .asc-sidebar {
+      position: sticky;
+      top: 1.15rem;
+      width: 196px;
+      flex: 0 0 196px;
+      max-height: calc(100vh - 2.3rem);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .asc-sidebar::-webkit-scrollbar { display: none; }
+    .asc-sidebar-group { margin-bottom: 0.75rem; }
+
+    .asc-sidebar-class {
+      font-family: "Cinzel", serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-left: 0.5rem;
+      margin-bottom: 0.18rem;
+    }
+
+    .asc-sidebar-list { list-style: none; }
+
+    .asc-sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 1.5px solid transparent;
+      padding: 0.16rem 0.5rem;
+      font-size: 0.77rem;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .asc-sidebar-link:hover {
+      color: var(--text-secondary);
+      border-left-color: rgba(200, 138, 60, 0.35);
+      padding-left: 0.65rem;
+    }
+
+    .asc-sidebar-link.is-active {
+      color: var(--theme-bright);
+      border-left-color: var(--theme-accent);
+      padding-left: 0.68rem;
+    }
+
+    .count-pill {
+      font-size: 0.68rem;
+      padding: 0.02rem 0.4rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 980px) {
+      .page-shell { flex-direction: column; gap: 1rem; padding: 1rem 1rem 3rem; }
+      .asc-sidebar { position: static; width: 100%; flex: none; max-height: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; }
+      .asc-sidebar-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.65rem; margin-bottom: 0.2rem; }
+      .asc-sidebar-list { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+      .asc-sidebar-link { display: inline-flex; width: auto; border-left: none; padding: 0.1rem 0; }
+      .asc-sidebar-link:hover, .asc-sidebar-link.is-active { padding-left: 0; }
+    }
+
+    .main-col { flex: 1 1 auto; min-width: 0; }
+
+    .class-section {
+      margin-bottom: 2.25rem;
+      border: 1px solid var(--border-iron);
+      background-color: var(--bg-panel);
+      border-radius: 6px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .class-header {
+      padding: 1.05rem 1.35rem;
+      background: rgba(11, 10, 9, 0.94);
+      border-bottom: 1px solid var(--border-iron);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .class-title {
+      font-family: "Cinzel", serif;
+      font-size: 1.38rem;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .class-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ascendancies-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+
+    .asc-card {
+      border: 1px solid var(--border-iron);
+      background-color: #0b0a09;
+      border-radius: 5px;
+      overflow: hidden;
+      scroll-margin-top: 1.2rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .asc-card.is-focused {
+      border-color: var(--theme-accent);
+      box-shadow: 0 0 22px var(--theme-glow);
+    }
+
+    .asc-header {
+      padding: 0.95rem 1.2rem;
+      background: linear-gradient(90deg, rgba(28, 22, 16, 0.55), rgba(11, 10, 9, 0.94));
+      border-bottom: 1px solid var(--border-iron);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .asc-name {
+      font-family: "Cinzel", serif;
+      font-size: 1.2rem;
+      color: var(--theme-bright);
+    }
+
+    .asc-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; }
+
+    thead th {
+      text-align: left;
+      font-family: "Cinzel", serif;
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(9, 8, 8, 0.92);
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    tbody td {
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid rgba(36, 32, 28, 0.75);
+      vertical-align: middle;
+      font-size: 0.88rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .cell-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.44rem 0.6rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .cell-input::placeholder { color: var(--text-muted); }
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--theme-accent);
+      box-shadow: 0 0 0 2px var(--theme-glow);
+    }
+
+    .empty-state {
+      padding: 1rem 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    .row-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-small {
+      background: #13110f;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-iron);
+      border-radius: 3px;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-small:hover {
+      color: var(--text-primary);
+      border-color: var(--theme-accent);
+    }
+
+    .btn-small.delete:hover {
+      color: #ffa59c;
+      border-color: var(--danger-color);
+    }
+
+    .asc-footer {
+      padding: 0.7rem 1rem;
+      background: rgba(10, 9, 9, 0.9);
+      border-top: 1px solid var(--border-iron);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top-hero">
+    <img
+      src="./Path_of_Exile_Logo.png"
+      alt="Path of Exile Logo"
+      class="hero-logo"
+      onerror="this.style.display='none';"
+    />
+    <h1>PoE 1 Build Manager</h1>
+    <p class="hero-subtitle">
+      Ajoutez, modifiez et organisez vos builds Path of Exile 1 localement puis exportez un <code>builds.json</code> prêt pour GitHub sans toucher au code ni aux virgules JSON.
+    </p>
+  </header>
+
+  <div class="app-wrap">
+    <!-- Barre d'actions et accès direct -->
+    <div class="toolbar-panel">
+      <div class="btn-group">
+        <div class="quick-jump-inline">
+          <label for="quick-jump-select" class="quick-jump-label">Accès direct</label>
+          <select id="quick-jump-select" class="poe-select" aria-label="Accès direct vers une ascendance" style="min-width: 235px;"></select>
+        </div>
+
+        <button type="button" class="btn-poe primary" id="download-json-btn">Télécharger builds.json</button>
+        <button type="button" class="btn-poe primary" id="copy-json-btn">Copier le JSON</button>
+        <button type="button" class="btn-poe" id="paste-json-btn">Coller JSON</button>
+        <button type="button" class="btn-poe" id="import-json-btn">Importer JSON</button>
+        <button type="button" class="btn-poe danger" id="reset-builds-btn">Réinitialiser</button>
+      </div>
+
+      <div class="btn-group">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Filtrer par build, skill, classe ou ascendance..."
+          aria-label="Filtrer les builds"
+        />
+      </div>
+    </div>
+
+    <!-- Bannière de confirmation / statut -->
+    <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+      <div>
+        <span class="status-badge" id="status-badge">Confirmé</span>
+        <span id="status-message"></span>
+      </div>
+      <button type="button" class="btn-small" id="close-status-btn">OK</button>
+    </div>
+
+    <!-- Formulaire d'ajout rapide + Aperçu JSON en direct -->
+    <section class="composer-layout" aria-label="Ajout rapide et aperçu JSON en direct">
+      <form class="panel-box" id="quick-add-form">
+        <div class="panel-header-row">
+          <div>
+            <h2 class="panel-title">Ajouter un build Path of Exile 1</h2>
+            <p class="panel-subtitle">Sélectionnez directement la classe et l'ascendance en une seule étape, saisissez votre skill principale puis validez.</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2 first-row">
+          <div class="field field-span-2">
+            <label for="combined-asc-select">Classe &amp; Ascendance</label>
+            <select
+              id="combined-asc-select"
+              class="poe-select"
+              aria-label="Classe et Ascendance PoE 1"
+            ></select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="build-name-input">Nom du build</label>
+            <input
+              type="text"
+              id="build-name-input"
+              class="poe-input"
+              placeholder="Ex: Righteous Fire Chieftain"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="build-skill-input">Skill principale</label>
+            <input
+              type="text"
+              id="build-skill-input"
+              class="poe-input"
+              placeholder="Ex: Righteous Fire, Lightning Arrow, Arc..."
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="build-link1-input">Lien principal</label>
+            <input
+              type="url"
+              id="build-link1-input"
+              class="poe-input"
+              placeholder="https://poe.ninja/builds"
+            />
+          </div>
+
+          <div class="field">
+            <label for="build-link2-input">Lien secondaire / guide</label>
+            <input
+              type="url"
+              id="build-link2-input"
+              class="poe-input"
+              placeholder="https://maxroll.gg/poe"
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <span class="key-badge">
+            Clé : <code id="generated-key-code">marauder__Juggernaut</code> • <span id="build-count-label">0 build</span>
+          </span>
+          <button type="submit" class="btn-poe primary" id="add-build-submit-btn">
+            Ajouter le build
+          </button>
+        </div>
+      </form>
+
+      <aside class="panel-box" aria-label="Aperçu builds.json en direct">
+        <div class="panel-header-row">
+          <div>
+            <h2 class="panel-title">Aperçu <code>builds.json</code> en direct</h2>
+            <p class="panel-subtitle">Mise à jour instantanée avec une syntaxe JSON valide.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-small" id="copy-preview-json-btn">Copier le JSON</button>
+            <button type="button" class="btn-small" id="toggle-preview-btn" aria-expanded="true">Réduire</button>
+          </div>
+        </div>
+        <div class="live-json-body" id="live-json-body">
+          <pre class="live-json-pre" id="live-json-preview"></pre>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Modale fallback pour coller manuellement un JSON si le presse-papiers est bloqué -->
+  <div
+    class="paste-modal-backdrop"
+    id="paste-json-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="paste-modal-title"
+  >
+    <div class="paste-modal-card">
+      <div class="panel-header-row" style="margin-bottom: 0;">
+        <div>
+          <h2 class="panel-title" id="paste-modal-title">Coller votre JSON Path of Exile 1</h2>
+          <p class="panel-subtitle">
+            Collez ici le contenu de votre <code>builds.json</code> (Ctrl+V / Cmd+V) puis cliquez sur « Appliquer le JSON ».
+          </p>
+        </div>
+        <button type="button" class="btn-small" id="close-paste-modal-btn" aria-label="Fermer la fenêtre">✕</button>
+      </div>
+
+      <textarea
+        id="paste-json-textarea"
+        class="paste-modal-textarea"
+        placeholder='{\n  "witch__Elementalist": [\n    {\n      "name": "Arc Elementalist",\n      "skill": "Arc",\n      "link1": "https://poe.ninja/builds",\n      "link2": ""\n    }\n  ]\n}'
+        aria-label="Zone de collage JSON"
+      ></textarea>
+
+      <div class="paste-modal-error" id="paste-modal-error" role="alert"></div>
+
+      <div class="paste-modal-footer">
+        <button type="button" class="btn-poe" id="cancel-paste-modal-btn">Annuler</button>
+        <button type="button" class="btn-poe primary" id="apply-pasted-json-btn">Appliquer le JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation latérale + Liste des classes & ascendances PoE 1 -->
+  <div class="page-shell">
+    <aside class="asc-sidebar" id="asc-sidebar" aria-label="Navigation des ascendances PoE 1"></aside>
+    <main class="main-col" id="builds-root"></main>
+  </div>
+
+  <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;" />
+
+  <script>
+    /* =========================================================================
+       DONNÉES DES CLASSES & ASCENDANCES — PATH OF EXILE 1 (7 CLASSES, 21 ASC.)
+       ========================================================================= */
+    const POE1_CLASSES = [
+      {
+        id: "marauder",
+        name: "Marauder",
+        role: "Force • Mêlée, Slams, Warcries & Endurance",
+        ascendancies: [
+          { name: "Juggernaut", desc: "Réduction physique lourde, charges d'endurance, immunité aux étourdissements et défense soutenue." },
+          { name: "Berserker", desc: "Dégâts explosifs d'attaque et de cri de guerre, montée en Rage et vitesse agressive." },
+          { name: "Chieftain", desc: "Conversion de dégâts de feu, soutien ancestral, totems et montée en résistances." }
+        ]
+      },
+      {
+        id: "duelist",
+        name: "Duelist",
+        role: "Force / Dextérité • Attaques, Leech, Blocage & Impale",
+        ascendancies: [
+          { name: "Slayer", desc: "Exécution (Culling), overleech, zone/arme et excellente vitesse de nettoyage." },
+          { name: "Gladiator", desc: "Mécaniques de blocage, saignement/riposte et contrôle du combat rapproché." },
+          { name: "Champion", desc: "Fortification, utilitaire d'auras/bannières et montée défensive régulière." }
+        ]
+      },
+      {
+        id: "ranger",
+        name: "Ranger",
+        role: "Dextérité • Arcs, Projectiles, Flacons & Altérations",
+        ascendancies: [
+          { name: "Deadeye", desc: "Projectiles supplémentaires, bonus de chaîne/portée, marques et mapping rapide." },
+          { name: "Pathfinder", desc: "Génération de charges de flacons, efficacité des flacons, poison et utilitaire." },
+          { name: "Warden", desc: "Altérations élémentaires, fureur déchaînée, teintures et maîtrise du gel/choc." }
+        ]
+      },
+      {
+        id: "shadow",
+        name: "Shadow",
+        role: "Dextérité / Intelligence • Coups Critiques, Pièges, Mines & Hybride",
+        ascendancies: [
+          { name: "Assassin", desc: "Montée en coups critiques, charges de pouvoir, poison/saignement et burst élevé." },
+          { name: "Saboteur", desc: "Pièges, mines, temps de recharge des déclenchements, aveuglement et contrôle de zone." },
+          { name: "Trickster", desc: "Défenses hybrides bouclier d'énergie/évasion, vitesse d'action et dégâts sur la durée." }
+        ]
+      },
+      {
+        id: "witch",
+        name: "Witch",
+        role: "Intelligence • Sbires, Sorts Élémentaires, Malédictions & Chaos",
+        ascendancies: [
+          { name: "Necromancer", desc: "Attaque/défense des sbires, offrandes, cadavres et maîtrise de l'invocation." },
+          { name: "Occultist", desc: "Malédictions, explosions de chaos, montée en froid/bouclier et charges de pouvoir." },
+          { name: "Elementalist", desc: "Golems, confluences élémentaires, exposition, chocs/embrasures et hérauts." }
+        ]
+      },
+      {
+        id: "templar",
+        name: "Templar",
+        role: "Force / Intelligence • Sorts, Totems, Mana & Auras",
+        ascendancies: [
+          { name: "Inquisitor", desc: "Coups critiques ignorant les résistances, sol consacré et jeu hybride sort/attaque." },
+          { name: "Hierophant", desc: "Empilement de mana, Mind over Matter, totems, marques et arcane surge." },
+          { name: "Guardian", desc: "Reliques, auras de groupe/sbires, blocage et soutien défensif de sentinelle." }
+        ]
+      },
+      {
+        id: "scion",
+        name: "Scion",
+        role: "Force / Dextérité / Intelligence • Hybride & Reliques",
+        ascendancies: [
+          { name: "Ascendant", desc: "Flexibilité de départ sur l'arbre passif et combinaisons hybrides d'ascendance." },
+          { name: "Reliquarian", desc: "Pouvoirs de reliques d'objets uniques et configurations spécialisées." },
+          { name: "Luminary", desc: "Mécaniques de lien/soutien et combinaisons hybrides avancées." }
+        ]
+      }
+    ];
+
+    const DEFAULT_POE1_BUILDS = {
+      witch__Elementalist: [
+        {
+          name: "Arc Elementalist",
+          skill: "Arc",
+          link1: "https://poe.ninja/builds",
+          link2: "https://maxroll.gg/poe"
+        },
+        {
+          name: "Detonate Dead Elementalist",
+          skill: "Detonate Dead",
+          link1: "https://poe.ninja/builds",
+          link2: ""
+        }
+      ],
+      marauder__Chieftain: [
+        {
+          name: "Righteous Fire Chieftain",
+          skill: "Righteous Fire",
+          link1: "https://pohx.net",
+          link2: ""
+        }
+      ],
+      ranger__Deadeye: [
+        {
+          name: "Lightning Arrow Deadeye",
+          skill: "Lightning Arrow",
+          link1: "https://poe.ninja/builds",
+          link2: ""
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "poe1_build_manager_v3_state";
+    let activeAscKey = "marauder__Juggernaut";
+    let searchTerm = "";
+    let isPreviewCollapsed = false;
+
+    /* =========================================================================
+       AIDES & NORMALISATION
+       ========================================================================= */
+    function makeAscKey(classId, ascName) {
+      return `${classId}__${ascName}`;
+    }
+
+    function makeAscDomId(classId, ascName) {
+      return `poe1-asc-${classId}-${ascName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, "&#96;");
+    }
+
+    function normalizeBuild(raw) {
+      const item = raw && typeof raw === "object" ? raw : {};
+      return {
+        name: typeof item.name === "string" ? item.name.trim() : "",
+        skill: typeof item.skill === "string" ? item.skill.trim() : "",
+        link1: typeof item.link1 === "string" ? item.link1.trim() : "",
+        link2: typeof item.link2 === "string" ? item.link2.trim() : ""
+      };
+    }
+
+    function isBuildFilled(b) {
+      return Boolean(b.name || b.skill || b.link1 || b.link2);
+    }
+
+    function createEmptyState() {
+      const buildsByAsc = {};
+      POE1_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          buildsByAsc[makeAscKey(cls.id, asc.name)] = [];
+        });
+      });
+      return { buildsByAsc };
+    }
+
+    function loadState() {
+      const state = createEmptyState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.buildsByAsc && typeof parsed.buildsByAsc === "object") {
+            Object.keys(state.buildsByAsc).forEach((key) => {
+              if (Array.isArray(parsed.buildsByAsc[key])) {
+                state.buildsByAsc[key] = parsed.buildsByAsc[key].map(normalizeBuild);
+              }
+            });
+            return state;
+          }
+        }
+      } catch (_err) {
+        // Fallback sécurisé vers les exemples PoE 1 si le stockage local est indisponible
+      }
+
+      Object.keys(DEFAULT_POE1_BUILDS).forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(state.buildsByAsc, key)) {
+          state.buildsByAsc[key] = DEFAULT_POE1_BUILDS[key].map(normalizeBuild);
+        }
+      });
+      return state;
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_err) {
+        showStatus("Impossible d'enregistrer dans le stockage local du navigateur.", true, "Erreur");
+      }
+    }
+
+    function showStatus(msg, isError = false, badgeLabel = "Confirmé") {
+      const bar = document.getElementById("status-bar");
+      const text = document.getElementById("status-message");
+      const badge = document.getElementById("status-badge");
+      if (!bar || !text) return;
+      if (badge) badge.textContent = badgeLabel;
+      text.textContent = msg;
+      bar.classList.toggle("error", Boolean(isError));
+      bar.classList.add("visible");
+    }
+
+    function hideStatus() {
+      const bar = document.getElementById("status-bar");
+      if (bar) bar.classList.remove("visible");
+    }
+
+    /* =========================================================================
+       IMPORT & VALIDATION D'UN OBJET JSON (FICHIER OU PRESSE-PAPIERS)
+       ========================================================================= */
+    function applyImportedBuildsJson(rawJsonText, sourceLabel = "JSON") {
+      const trimmed = String(rawJsonText || "").trim();
+      if (!trimmed) {
+        return { ok: false, message: "Le contenu collé est vide. Collez un objet JSON valide." };
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (_parseErr) {
+        return {
+          ok: false,
+          message: "Syntaxe JSON invalide : vérifiez les guillemets, les accolades et les virgules."
+        };
+      }
+
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return {
+          ok: false,
+          message: "La racine du JSON doit être un objet { \"classe__Ascendance\": [...] }."
+        };
+      }
+
+      const fresh = createEmptyState();
+      let importedBuildsCount = 0;
+
+      Object.keys(parsed).forEach((key) => {
+        if (!Object.prototype.hasOwnProperty.call(fresh.buildsByAsc, key)) return;
+        const list = parsed[key];
+        if (!Array.isArray(list)) return;
+        const normalizedRows = list.map(normalizeBuild).filter(isBuildFilled);
+        fresh.buildsByAsc[key] = normalizedRows;
+        importedBuildsCount += normalizedRows.length;
+      });
+
+      appState = fresh;
+      saveState();
+      renderAll();
+
+      const msg = `${sourceLabel} appliqué avec succès (${importedBuildsCount} build${importedBuildsCount > 1 ? "s" : ""} synchronisé${importedBuildsCount > 1 ? "s" : ""}).`;
+      showStatus(msg, false, "Synchronisé");
+      return { ok: true, message: msg };
+    }
+
+    function openPasteJsonModal(initialText = "", helperError = "") {
+      const modal = document.getElementById("paste-json-modal");
+      const textarea = document.getElementById("paste-json-textarea");
+      const errorBox = document.getElementById("paste-modal-error");
+      if (!modal || !textarea) return;
+
+      if (typeof initialText === "string" && initialText.length > 0) {
+        textarea.value = initialText;
+      }
+
+      if (errorBox) {
+        if (helperError) {
+          errorBox.textContent = helperError;
+          errorBox.classList.add("visible");
+        } else {
+          errorBox.textContent = "";
+          errorBox.classList.remove("visible");
+        }
+      }
+
+      modal.classList.add("is-open");
+      setTimeout(() => {
+        textarea.focus();
+        textarea.select();
+      }, 30);
+    }
+
+    function closePasteJsonModal() {
+      const modal = document.getElementById("paste-json-modal");
+      const errorBox = document.getElementById("paste-modal-error");
+      if (modal) modal.classList.remove("is-open");
+      if (errorBox) {
+        errorBox.textContent = "";
+        errorBox.classList.remove("visible");
+      }
+    }
+
+    async function handlePasteJsonClick() {
+      const hasClipboardRead =
+        typeof navigator !== "undefined" &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.readText === "function";
+
+      if (!hasClipboardRead) {
+        openPasteJsonModal(
+          "",
+          "Lecture directe du presse-papiers non disponible ici : collez votre JSON (Ctrl+V / Cmd+V) ci-dessous puis validez."
+        );
+        return;
+      }
+
+      try {
+        const clipText = await navigator.clipboard.readText();
+        const result = applyImportedBuildsJson(clipText, "JSON du presse-papiers");
+        if (!result.ok) {
+          openPasteJsonModal(clipText, result.message);
+        }
+      } catch (_permErr) {
+        openPasteJsonModal(
+          "",
+          "L'accès automatique au presse-papiers a été refusé ou bloqué en local (file://). Collez votre JSON ci-dessous (Ctrl+V / Cmd+V) puis cliquez sur « Appliquer le JSON »."
+        );
+      }
+    }
+
+    /* =========================================================================
+       GÉNÉRATION & EXPORT builds.json (SANS LIGNES COMPLÈTEMENT VIDES)
+       ========================================================================= */
+    function getCleanBuildsObject() {
+      const clean = {};
+      POE1_CLASSES.forEach((cls) => {
+        cls.ascendancies.forEach((asc) => {
+          const key = makeAscKey(cls.id, asc.name);
+          const list = (appState.buildsByAsc[key] || [])
+            .map(normalizeBuild)
+            .filter(isBuildFilled);
+          if (list.length > 0) {
+            clean[key] = list;
+          }
+        });
+      });
+      return clean;
+    }
+
+    function getFormattedJsonString() {
+      return JSON.stringify(getCleanBuildsObject(), null, 2) + "\n";
+    }
+
+    function getTotalBuildsCount() {
+      const clean = getCleanBuildsObject();
+      return Object.values(clean).reduce((acc, arr) => acc + arr.length, 0);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(
+          () => showStatus(successMsg, false, "Copié"),
+          () => fallbackCopyText(text, successMsg)
+        );
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showStatus(successMsg, false, "Copié");
+      } catch (_err) {
+        showStatus("Impossible de copier automatiquement dans le presse-papiers.", true, "Erreur");
+      }
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    /* =========================================================================
+       PEUPLEMENT DU SÉLECTEUR GROUPÉ UNIQUE (CLASSE & ASCENDANCE)
+       ========================================================================= */
+    function buildGroupedAscendancyHtml() {
+      return POE1_CLASSES.map((cls) => {
+        const opts = cls.ascendancies.map((asc) => {
+          const k = makeAscKey(cls.id, asc.name);
+          return `<option value="${escapeAttr(k)}">${escapeHtml(asc.name)} (${escapeHtml(cls.name)})</option>`;
+        }).join("");
+        return `<optgroup label="${escapeAttr(cls.name)}">${opts}</optgroup>`;
+      }).join("");
+    }
+
+    function populateCombinedSelectors(selectedKey = "") {
+      const combinedSelect = document.getElementById("combined-asc-select");
+      const quickJumpSelect = document.getElementById("quick-jump-select");
+      if (!combinedSelect || !quickJumpSelect) return;
+
+      const groupedHtml = buildGroupedAscendancyHtml();
+      combinedSelect.innerHTML = groupedHtml;
+      quickJumpSelect.innerHTML = groupedHtml;
+
+      const fallbackKey = makeAscKey(POE1_CLASSES[0].id, POE1_CLASSES[0].ascendancies[0].name);
+      const targetKey =
+        selectedKey && appState.buildsByAsc[selectedKey] !== undefined
+          ? selectedKey
+          : activeAscKey && appState.buildsByAsc[activeAscKey] !== undefined
+          ? activeAscKey
+          : fallbackKey;
+
+      combinedSelect.value = targetKey;
+      quickJumpSelect.value = targetKey;
+      updateGeneratedKeyPreview();
+    }
+
+    function updateGeneratedKeyPreview() {
+      const combinedSelect = document.getElementById("combined-asc-select");
+      const quickJumpSelect = document.getElementById("quick-jump-select");
+      const previewEl = document.getElementById("generated-key-code");
+      const countEl = document.getElementById("build-count-label");
+
+      if (!combinedSelect) return;
+      const key = combinedSelect.value;
+      if (quickJumpSelect && quickJumpSelect.value !== key) {
+        quickJumpSelect.value = key;
+      }
+      if (previewEl) previewEl.textContent = key;
+      if (countEl) {
+        const total = getTotalBuildsCount();
+        countEl.textContent = `${total} build${total > 1 ? "s" : ""}`;
+      }
+    }
+
+    /* =========================================================================
+       RENDU DE LA SIDEBAR & DE L'INDEX DES BUILDS
+       ========================================================================= */
+    function matchesSearch(className, ascName, build) {
+      const q = searchTerm.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        className.toLowerCase().includes(q) ||
+        ascName.toLowerCase().includes(q) ||
+        (build.name || "").toLowerCase().includes(q) ||
+        (build.skill || "").toLowerCase().includes(q)
+      );
+    }
+
+    function renderSidebar() {
+      const sidebar = document.getElementById("asc-sidebar");
+      if (!sidebar) return;
+
+      sidebar.innerHTML = POE1_CLASSES.map((cls) => {
+        const items = cls.ascendancies.map((asc) => {
+          const key = makeAscKey(cls.id, asc.name);
+          const domId = makeAscDomId(cls.id, asc.name);
+          const count = (appState.buildsByAsc[key] || []).filter(isBuildFilled).length;
+          const activeClass = activeAscKey === key ? " is-active" : "";
+          return `
+            <li>
+              <a
+                href="#${escapeAttr(domId)}"
+                class="asc-sidebar-link${activeClass}"
+                data-asc-key="${escapeAttr(key)}"
+                data-target-id="${escapeAttr(domId)}"
+              >
+                <span>${escapeHtml(asc.name)}</span>
+                <span class="count-pill">${count}</span>
+              </a>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <div class="asc-sidebar-group">
+            <div class="asc-sidebar-class">${escapeHtml(cls.name)}</div>
+            <ul class="asc-sidebar-list">${items}</ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRow(key, idx, build) {
+      return `
+        <tr data-row-index="${idx}">
+          <td>
+            <input
+              type="text"
+              class="cell-input"
+              data-field="name"
+              value="${escapeAttr(build.name)}"
+              placeholder="Nom du build..."
+              aria-label="Nom du build"
+            />
+          </td>
+          <td>
+            <input
+              type="text"
+              class="cell-input"
+              data-field="skill"
+              value="${escapeAttr(build.skill)}"
+              placeholder="Skill principale..."
+              aria-label="Skill principale"
+            />
+          </td>
+          <td>
+            <input
+              type="url"
+              class="cell-input"
+              data-field="link1"
+              value="${escapeAttr(build.link1)}"
+              placeholder="https://poe.ninja/builds"
+              aria-label="Lien principal"
+            />
+          </td>
+          <td>
+            <input
+              type="url"
+              class="cell-input"
+              data-field="link2"
+              value="${escapeAttr(build.link2)}"
+              placeholder="https://maxroll.gg/poe"
+              aria-label="Lien secondaire ou guide"
+            />
+          </td>
+          <td>
+            <div class="row-controls">
+              <button
+                type="button"
+                class="btn-small delete"
+                data-action="delete-row"
+                data-asc-key="${escapeAttr(key)}"
+                data-index="${idx}"
+              >
+                Supprimer
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderBuildsIndex() {
+      const root = document.getElementById("builds-root");
+      if (!root) return;
+      const filtering = Boolean(searchTerm.trim());
+
+      const sections = POE1_CLASSES.map((cls) => {
+        const cards = cls.ascendancies.map((asc) => {
+          const key = makeAscKey(cls.id, asc.name);
+          const domId = makeAscDomId(cls.id, asc.name);
+          const allBuilds = appState.buildsByAsc[key] || [];
+          const filtered = allBuilds
+            .map((build, idx) => ({ build, idx }))
+            .filter(({ build }) => matchesSearch(cls.name, asc.name, build));
+
+          if (filtering && filtered.length === 0) return "";
+
+          const focusedClass = activeAscKey === key ? " is-focused" : "";
+          let tablePart = "";
+
+          if (filtered.length === 0) {
+            tablePart = `<div class="empty-state">Aucun build enregistré pour ${escapeHtml(asc.name)}. Cliquez sur « + Ajouter une ligne » ou utilisez le formulaire ci-dessus.</div>`;
+          } else {
+            const trs = filtered.map(({ build, idx }) => renderRow(key, idx, build)).join("");
+            tablePart = `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width: 22%;">Nom du build</th>
+                      <th style="width: 22%;">Skill principale</th>
+                      <th style="width: 22%;">Lien principal</th>
+                      <th style="width: 22%;">Lien secondaire / guide</th>
+                      <th style="width: 12%;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>${trs}</tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          const filledCount = allBuilds.filter(isBuildFilled).length;
+
+          return `
+            <article class="asc-card${focusedClass}" id="${escapeAttr(domId)}" data-asc-key="${escapeAttr(key)}">
+              <div class="asc-header">
+                <div>
+                  <h3 class="asc-name">${escapeHtml(asc.name)}</h3>
+                  <p class="asc-desc">${escapeHtml(asc.desc)}</p>
+                </div>
+                <span class="key-badge"><code>${escapeHtml(key)}</code></span>
+              </div>
+              ${tablePart}
+              <div class="asc-footer">
+                <span class="key-badge">${filledCount} build${filledCount > 1 ? "s" : ""} actif${filledCount > 1 ? "s" : ""} • Clé : <code>${escapeHtml(key)}</code></span>
+                <button
+                  type="button"
+                  class="btn-poe"
+                  data-action="add-row"
+                  data-asc-key="${escapeAttr(key)}"
+                >
+                  + Ajouter une ligne
+                </button>
+              </div>
+            </article>
+          `;
+        }).filter(Boolean).join("");
+
+        if (!cards) return "";
+
+        return `
+          <section class="class-section" id="poe1-class-${escapeAttr(cls.id)}">
+            <div class="class-header">
+              <h2 class="class-title">${escapeHtml(cls.name)}</h2>
+              <span class="class-meta">${escapeHtml(cls.role)}</span>
+            </div>
+            <div class="ascendancies-list">${cards}</div>
+          </section>
+        `;
+      }).filter(Boolean).join("");
+
+      root.innerHTML = sections || `
+        <div class="class-section" style="padding: 2rem; text-align: center;">
+          <p class="asc-desc" style="margin: 0 auto;">Aucun build ne correspond à votre filtre actuel.</p>
+        </div>
+      `;
+    }
+
+    function renderLiveJson() {
+      const pre = document.getElementById("live-json-preview");
+      const body = document.getElementById("live-json-body");
+      const toggleBtn = document.getElementById("toggle-preview-btn");
+      if (pre) pre.textContent = getFormattedJsonString();
+      if (body) body.classList.toggle("collapsed", isPreviewCollapsed);
+      if (toggleBtn) {
+        toggleBtn.textContent = isPreviewCollapsed ? "Développer" : "Réduire";
+        toggleBtn.setAttribute("aria-expanded", String(!isPreviewCollapsed));
+      }
+    }
+
+    function renderAll() {
+      populateCombinedSelectors(activeAscKey);
+      renderSidebar();
+      renderBuildsIndex();
+      renderLiveJson();
+    }
+
+    function focusAscendancyKey(key, shouldScroll = false) {
+      if (!key || appState.buildsByAsc[key] === undefined) return;
+      activeAscKey = key;
+      populateCombinedSelectors(key);
+
+      document.querySelectorAll(".asc-card").forEach((card) => {
+        card.classList.toggle("is-focused", card.getAttribute("data-asc-key") === key);
+      });
+      document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("data-asc-key") === key);
+      });
+
+      if (shouldScroll) {
+        const parts = key.split("__");
+        const domId = makeAscDomId(parts[0], parts[1] || "");
+        const target = document.getElementById(domId);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /* =========================================================================
+       ÉVÉNEMENTS
+       ========================================================================= */
+    function bindEvents() {
+      const combinedSelect = document.getElementById("combined-asc-select");
+      const quickJumpSelect = document.getElementById("quick-jump-select");
+      const form = document.getElementById("quick-add-form");
+      const nameInput = document.getElementById("build-name-input");
+      const skillInput = document.getElementById("build-skill-input");
+      const link1Input = document.getElementById("build-link1-input");
+      const link2Input = document.getElementById("build-link2-input");
+
+      if (combinedSelect) {
+        combinedSelect.addEventListener("change", () => {
+          const nextKey = combinedSelect.value;
+          activeAscKey = nextKey;
+          updateGeneratedKeyPreview();
+          document.querySelectorAll(".asc-card").forEach((card) => {
+            card.classList.toggle("is-focused", card.getAttribute("data-asc-key") === nextKey);
+          });
+          document.querySelectorAll(".asc-sidebar-link").forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("data-asc-key") === nextKey);
+          });
+        });
+      }
+
+      if (quickJumpSelect) {
+        quickJumpSelect.addEventListener("change", () => {
+          if (!quickJumpSelect.value) return;
+          focusAscendancyKey(quickJumpSelect.value, true);
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const key = combinedSelect ? combinedSelect.value : "marauder__Juggernaut";
+          const newEntry = normalizeBuild({
+            name: nameInput ? nameInput.value : "",
+            skill: skillInput ? skillInput.value : "",
+            link1: link1Input ? link1Input.value : "",
+            link2: link2Input ? link2Input.value : ""
+          });
+
+          if (!isBuildFilled(newEntry)) {
+            showStatus("Renseignez au moins un nom de build, une skill ou un lien.", true, "Attention");
+            return;
+          }
+
+          if (!Array.isArray(appState.buildsByAsc[key])) {
+            appState.buildsByAsc[key] = [];
+          }
+          appState.buildsByAsc[key].push(newEntry);
+          activeAscKey = key;
+          saveState();
+          renderAll();
+
+          if (nameInput) nameInput.value = "";
+          if (skillInput) skillInput.value = "";
+          if (link1Input) link1Input.value = "";
+          if (link2Input) link2Input.value = "";
+          if (nameInput) nameInput.focus();
+
+          showStatus(`Build « ${newEntry.name || newEntry.skill} » ajouté dans ${key}.`, false, "Ajouté");
+        });
+      }
+
+      const copyBtn = document.getElementById("copy-json-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          copyToClipboard(getFormattedJsonString(), "builds.json copié dans le presse-papiers !");
+        });
+      }
+
+      const copyPreviewBtn = document.getElementById("copy-preview-json-btn");
+      if (copyPreviewBtn) {
+        copyPreviewBtn.addEventListener("click", () => {
+          copyToClipboard(getFormattedJsonString(), "Aperçu builds.json copié dans le presse-papiers !");
+        });
+      }
+
+      const togglePreviewBtn = document.getElementById("toggle-preview-btn");
+      if (togglePreviewBtn) {
+        togglePreviewBtn.addEventListener("click", () => {
+          isPreviewCollapsed = !isPreviewCollapsed;
+          renderLiveJson();
+        });
+      }
+
+      const pasteJsonBtn = document.getElementById("paste-json-btn");
+      if (pasteJsonBtn) {
+        pasteJsonBtn.addEventListener("click", handlePasteJsonClick);
+      }
+
+      const pasteModal = document.getElementById("paste-json-modal");
+      const closePasteModalBtn = document.getElementById("close-paste-modal-btn");
+      const cancelPasteModalBtn = document.getElementById("cancel-paste-modal-btn");
+      const applyPastedJsonBtn = document.getElementById("apply-pasted-json-btn");
+      const pasteTextarea = document.getElementById("paste-json-textarea");
+      const pasteErrorBox = document.getElementById("paste-modal-error");
+
+      if (closePasteModalBtn) {
+        closePasteModalBtn.addEventListener("click", closePasteJsonModal);
+      }
+      if (cancelPasteModalBtn) {
+        cancelPasteModalBtn.addEventListener("click", closePasteJsonModal);
+      }
+      if (pasteModal) {
+        pasteModal.addEventListener("click", (e) => {
+          if (e.target === pasteModal) closePasteJsonModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && pasteModal && pasteModal.classList.contains("is-open")) {
+          closePasteJsonModal();
+        }
+      });
+      if (applyPastedJsonBtn && pasteTextarea) {
+        applyPastedJsonBtn.addEventListener("click", () => {
+          const result = applyImportedBuildsJson(pasteTextarea.value, "JSON collé");
+          if (result.ok) {
+            closePasteJsonModal();
+          } else if (pasteErrorBox) {
+            pasteErrorBox.textContent = result.message;
+            pasteErrorBox.classList.add("visible");
+          }
+        });
+      }
+
+      const downloadBtn = document.getElementById("download-json-btn");
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+          triggerDownload("builds.json", getFormattedJsonString(), "application/json;charset=utf-8");
+          showStatus("Fichier builds.json téléchargé avec une syntaxe JSON valide.", false, "Exporté");
+        });
+      }
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          searchTerm = searchInput.value || "";
+          renderBuildsIndex();
+        });
+      }
+
+      const fileInput = document.getElementById("json-file-input");
+      const importBtn = document.getElementById("import-json-btn");
+      if (importBtn && fileInput) {
+        importBtn.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files && fileInput.files[0];
+          fileInput.value = "";
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            applyImportedBuildsJson(String(reader.result || ""), `Fichier « ${file.name} »`);
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      const resetBtn = document.getElementById("reset-builds-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_err) {}
+          const fresh = createEmptyState();
+          Object.keys(DEFAULT_POE1_BUILDS).forEach((key) => {
+            if (Object.prototype.hasOwnProperty.call(fresh.buildsByAsc, key)) {
+              fresh.buildsByAsc[key] = DEFAULT_POE1_BUILDS[key].map(normalizeBuild);
+            }
+          });
+          appState = fresh;
+          renderAll();
+          showStatus("Builds réinitialisés avec les exemples Path of Exile 1.", false, "Réinitialisé");
+        });
+      }
+
+      const closeStatusBtn = document.getElementById("close-status-btn");
+      if (closeStatusBtn) closeStatusBtn.addEventListener("click", hideStatus);
+
+      const sidebar = document.getElementById("asc-sidebar");
+      if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+          const link = e.target.closest(".asc-sidebar-link");
+          if (!link) return;
+          e.preventDefault();
+          const key = link.getAttribute("data-asc-key") || "";
+          focusAscendancyKey(key, true);
+        });
+      }
+
+      const root = document.getElementById("builds-root");
+      if (root) {
+        root.addEventListener("click", (e) => {
+          const addRowBtn = e.target.closest('button[data-action="add-row"]');
+          if (addRowBtn) {
+            const key = addRowBtn.getAttribute("data-asc-key") || "";
+            if (!key) return;
+            if (!Array.isArray(appState.buildsByAsc[key])) appState.buildsByAsc[key] = [];
+            appState.buildsByAsc[key].push({ name: "", skill: "", link1: "", link2: "" });
+            activeAscKey = key;
+            saveState();
+            renderAll();
+            showStatus(`Nouvelle ligne ajoutée dans ${key}.`, false, "Ligne ajoutée");
+            return;
+          }
+
+          const delBtn = e.target.closest('button[data-action="delete-row"]');
+          if (delBtn) {
+            const key = delBtn.getAttribute("data-asc-key") || "";
+            const idx = Number(delBtn.getAttribute("data-index"));
+            const list = appState.buildsByAsc[key];
+            if (!Array.isArray(list) || Number.isNaN(idx) || !list[idx]) return;
+            list.splice(idx, 1);
+            saveState();
+            renderAll();
+            showStatus("Ligne supprimée.", false, "Supprimé");
+          }
+        });
+
+        root.addEventListener("input", (e) => {
+          const input = e.target.closest(".cell-input");
+          if (!input) return;
+          const card = input.closest(".asc-card");
+          const tr = input.closest("tr[data-row-index]");
+          if (!card || !tr) return;
+          const key = card.getAttribute("data-asc-key");
+          const idx = Number(tr.getAttribute("data-row-index"));
+          const field = input.getAttribute("data-field");
+          if (!key || !field || !appState.buildsByAsc[key]?.[idx]) return;
+          appState.buildsByAsc[key][idx][field] = input.value;
+          saveState();
+          renderLiveJson();
+          renderSidebar();
+          updateGeneratedKeyPreview();
+        });
+      }
+    }
+
+    function init() {
+      bindEvents();
+      renderAll();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
