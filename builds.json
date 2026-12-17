@@ -1,4 +1,26 @@
 {
+  "marauder__Juggernaut": [
+    {
+      "name": "Strength Stacker",
+      "skill": "Static Strike of Gathering Lightning",
+      "link1": "",
+      "link2": ""
+    }
+  ],
+  "marauder__Chieftain": [
+    {
+      "name": "Righteous Fire Chieftain",
+      "skill": "Righteous Fire",
+      "link1": "https://pohx.net",
+      "link2": ""
+    },
+    {
+      "name": "Earthshatter Chieftain",
+      "skill": "Earthshatter",
+      "link1": "https://poe.ninja/builds",
+      "link2": ""
+    }
+  ],
   "witch__Elementalist": [
     {
       "name": "Arc Elementalist",
@@ -15,20 +37,6 @@
     {
       "name": "Lightning Conduit Elementalist",
       "skill": "Lightning Conduit",
-      "link1": "https://poe.ninja/builds",
-      "link2": ""
-    }
-  ],
-  "marauder__Chieftain": [
-    {
-      "name": "Righteous Fire Chieftain",
-      "skill": "Righteous Fire",
-      "link1": "https://pohx.net",
-      "link2": ""
-    },
-    {
-      "name": "Earthshatter Chieftain",
-      "skill": "Earthshatter",
       "link1": "https://poe.ninja/builds",
       "link2": ""
     }
